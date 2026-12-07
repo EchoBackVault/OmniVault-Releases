@@ -1,0 +1,23 @@
+# Never commit build artifacts, release binaries, or signing keys
+*.apk
+*.aab
+*.msi
+*.exe
+*.dmg
+*.pkg
+*.AppImage
+*.deb
+*.rpm
+*.tar.gz
+*.zip
+*.sig
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+SHA256SUMS
+release-manifest.json
+dist/
+tmp/
+.DS_Store

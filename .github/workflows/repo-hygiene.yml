@@ -1,0 +1,62 @@
+# Ensure the public releases repository contains only user-facing documentation,
+# valid relative links, and zero committed binaries, keys, or private source code.
+name: repo-hygiene
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify no binaries, keys, or source code are committed
+        run: |
+          set -euo pipefail
+          forbidden=$(git ls-files | grep -E '\.(apk|aab|msi|exe|dmg|pkg|AppImage|deb|rpm|tar\.gz|zip|sig|jks|keystore|p12|pem|key|rs|kt|kts|swift)$|^(Cargo\.(toml|lock)|package(-lock)?\.json)$' || true)
+          if [[ -n "$forbidden" ]]; then
+            echo "::error::Forbidden binary, key, or source file committed to public releases repo:"
+            echo "$forbidden"
+            exit 1
+          fi
+
+      - name: Verify relative markdown links resolve
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          root = Path(".").resolve()
+          errors = []
+          link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+
+          for md in sorted(root.rglob("*.md")):
+              text = md.read_text(encoding="utf-8")
+              # Strip fenced code blocks before checking links
+              text = re.sub(r"```.*?```", "", text, flags=re.S)
+              for raw_target in link_re.findall(text):
+                  target = raw_target.strip()
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  path_part = target.split("#", 1)[0]
+                  if not path_part:
+                      continue
+                  resolved = (md.parent / path_part).resolve()
+                  if not resolved.exists():
+                      errors.append(f"{md.relative_to(root)}: broken link '{raw_target}'")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print("All relative markdown links resolved cleanly.")
+          PY

@@ -1,0 +1,137 @@
+# Verify component release tags, asset naming, SHA256SUMS, and preview pre-release policy.
+# Supports partial/per-component releases (signer, companion, desktop, mcp-safe-browser).
+name: verify-release
+
+on:
+  release:
+    types: [published, prereleased, edited]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to verify (e.g. signer-v0.1.0, desktop-v0.1.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-release-${{ github.event.inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Determine release tag
+        id: meta
+        run: |
+          tag="${{ github.event.inputs.tag || github.event.release.tag_name }}"
+          if [[ -z "$tag" ]]; then
+            echo "::error::No release tag provided"
+            exit 1
+          fi
+          if [[ "$tag" =~ ^(signer|companion|desktop|mcp-safe-browser)-v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})$ ]]; then
+            component="${BASH_REMATCH[1]}"
+            version="${BASH_REMATCH[2]}.${BASH_REMATCH[3]}.${BASH_REMATCH[4]}"
+          else
+            echo "::error::Invalid tag '$tag'. Expected <component>-vX.Y.Z where component is signer|companion|desktop|mcp-safe-browser."
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "component=$component" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Download and verify release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.meta.outputs.tag }}
+          COMPONENT: ${{ steps.meta.outputs.component }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/release-verify"
+          rm -rf "$out" && mkdir -p "$out"
+
+          meta_json=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,isLatest,assets)
+          is_prerelease=$(echo "$meta_json" | jq -r '.isPrerelease')
+          is_latest=$(echo "$meta_json" | jq -r '.isLatest')
+          echo "Release metadata: isPrerelease=$is_prerelease, isLatest=$is_latest"
+
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D "$out"
+          cd "$out"
+          ls -la
+
+          if [[ ! -s SHA256SUMS ]]; then
+            echo "::error::Missing or empty SHA256SUMS in release $TAG"
+            exit 1
+          fi
+          sha256sum -c SHA256SUMS
+
+          case "$COMPONENT" in
+            signer|companion)
+              apk_preview="omnivault-${COMPONENT}-preview-${VERSION}.apk"
+              apk_prod="omnivault-${COMPONENT}-${VERSION}.apk"
+              if [[ -f "$apk_preview" ]]; then
+                apk="$apk_preview"
+                channel="preview"
+              elif [[ -f "$apk_prod" ]]; then
+                apk="$apk_prod"
+                channel="production"
+              else
+                echo "::error::Expected $apk_preview or $apk_prod in $TAG"
+                exit 1
+              fi
+
+              if [[ "$channel" == "preview" && "$is_prerelease" != "true" ]]; then
+                echo "::error::Preview release $TAG MUST be marked as --prerelease"
+                exit 1
+              fi
+
+              if [[ ! -s release-manifest.json ]]; then
+                echo "::error::Missing or empty release-manifest.json in $TAG"
+                exit 1
+              fi
+
+              jq -e . release-manifest.json > /dev/null
+              manifest_file=$(jq -r '.artifact.file // empty' release-manifest.json)
+              manifest_sha=$(jq -r '.artifact.sha256 // empty' release-manifest.json)
+              actual_sha=$(sha256sum "$apk" | awk '{print $1}')
+              if [[ "$manifest_file" != "$apk" ]]; then
+                echo "::error::release-manifest.json artifact.file '$manifest_file' != '$apk'"
+                exit 1
+              fi
+              if [[ "$manifest_sha" != "$actual_sha" ]]; then
+                echo "::error::release-manifest.json artifact.sha256 '$manifest_sha' != '$actual_sha'"
+                exit 1
+              fi
+              ;;
+
+            desktop)
+              shopt -s nullglob
+              installers=(omnivault-desktop-"${VERSION}"-*.msi omnivault-desktop-"${VERSION}"-*.dmg omnivault-desktop-"${VERSION}"-*.AppImage omnivault-desktop-"${VERSION}"-*.deb)
+              if (( ${#installers[@]} == 0 )); then
+                echo "::error::Expected at least one omnivault-desktop-${VERSION}-*.{msi,dmg,AppImage,deb} asset in $TAG"
+                exit 1
+              fi
+              ;;
+
+            mcp-safe-browser)
+              shopt -s nullglob
+              archives=(omnivault-mcp-safe-browser-"${VERSION}"-*.tar.gz omnivault-mcp-safe-browser-"${VERSION}"-*.tar.xz omnivault-mcp-safe-browser-"${VERSION}"-*.zip)
+              if (( ${#archives[@]} == 0 )); then
+                echo "::error::Expected at least one omnivault-mcp-safe-browser-${VERSION}-*.{tar.gz,tar.xz,zip} archive in $TAG"
+                exit 1
+              fi
+              ;;
+          esac
+
+          if [[ "$is_latest" == "true" ]]; then
+            echo "::notice::Release $TAG is currently marked as the repo-wide 'Latest'. Multi-component repos should generally avoid relying on a single repo-wide 'Latest' flag (use --latest=false when publishing)."
+          fi
+
+          echo "Release $TAG ($COMPONENT $VERSION) passed verification."

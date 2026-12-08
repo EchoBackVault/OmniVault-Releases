@@ -21,18 +21,18 @@ On Windows PowerShell:
 Get-FileHash .\<downloaded-file> -Algorithm SHA256
 ```
 
-### Step 2: Verify GitHub Build-Provenance Attestation (Sigstore)
-Where build provenance is published alongside the release (`gh >= 2.49`):
+### Step 2: Verify GitHub Build-Provenance Attestation (Sigstore, when published)
+For CI-built releases that include GitHub build provenance (`gh >= 2.49`):
 ```bash
 gh attestation verify <downloaded-file> -R EchoBackVault/OmniVault-Releases
 ```
-This cryptographically confirms the artifact was built from the official workflow and source commit rather than uploaded manually or modified in transit.
+This cryptographically confirms the artifact was built by the official release workflow.
 
 ---
 
 ## 2. Android APK Verification (Signer & Companion)
 
-Android releases include `release-manifest.json` containing the parsed package ID, version code, allowlisted permissions, supported ABIs (`arm64-v8a`, `x86_64`), and signing certificate SHA-256.
+Android releases include `release-manifest.json` containing the parsed package ID, version code, requested permissions, supported ABIs (`arm64-v8a`, `x86_64`), and signing certificate SHA-256.
 
 ### Check with `apksigner` (Desktop)
 ```bash
@@ -49,14 +49,14 @@ Verify that:
 
 ---
 
-## 3. Triple-Anchor Post-Quantum Release Verification (Production Roadmap)
+## 3. Multi-Family Post-Quantum Release Verification (Production Roadmap)
 
-Classical signatures alone remain vulnerable to future quantum computers. For OmniVault's production release channel, every release manifest and offline update QR is designed to require **all three** independent signature families simultaneously (**AND** verification—never "any one"):
+Classical signatures alone remain vulnerable to future quantum computers. For OmniVault's production release channel, release manifests and offline update checks are designed to require **all three** independent signature families simultaneously (**AND** verification—never "any one"):
 
-| Anchor | Algorithm | Role |
+| Anchor | Algorithm Family | Role |
 | :--- | :--- | :--- |
 | **Classical** | `Ed25519` | Compatibility with hardware & Sigstore toolchains |
-| **Lattice Post-Quantum** | `ML-DSA-87` *(NIST FIPS 204, Level 5)* | Post-quantum lattice authentication |
+| **Lattice Post-Quantum** | `ML-DSA` *(NIST FIPS 204)* | Post-quantum lattice authentication |
 | **Hash-Based Post-Quantum** | `SLH-DSA` *(NIST FIPS 205)* | Stateless hash-based root & release anchor (survives even a future break of both curves and lattices) |
 
-> **Current Status:** Preview releases (`omnivault-signer-preview-*`, etc.) use classical APK v3 signing, `SHA256SUMS`, and GitHub Sigstore build provenance (`release-manifest.json` explicitly reports preview status). Production builds fail closed unless all three post-quantum anchors are present and verified against out-of-band pinned public keys.
+> **Current Status:** Preview releases (`omnivault-signer-preview-*`, etc.) use classical APK v3 signing and `SHA256SUMS` (`release-manifest.json` explicitly reports preview status). Production releases will enforce full multi-family post-quantum verification against pinned out-of-band public keys.

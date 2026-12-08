@@ -15,15 +15,15 @@ Modern scams target families and older adults through realistic SMS delivery lin
 
 ## How OmniVault Helps Families
 
-### 1. Safe Open: Open Suspicious Links & PDFs in Disposable Pixels
+### 1. Safe Open: Open Suspicious Links & PDFs in Disposable Sandboxes
 - Share any questionable link or attachment from email or SMS into **Safe Open**:
-  - Opens in seconds inside a **disposable remote sandbox**—streaming safe pixels to your screen while malicious scripts, drive-by downloads, and cross-site ad trackers (such as Meta Pixel) are blocked from ever touching your device.
-  - Clear trust badges distinguish public web previews from hardware-attested private document sessions.
+  - Opens in seconds inside a **disposable remote sandbox**—displaying the page safely while malicious scripts, drive-by downloads, and cross-site ad trackers are blocked from ever touching your device.
+  - Clear trust indicators distinguish public web previews from private hardware-attested document sessions.
   - When you close the window, the disposable session and all cookies vanish.
 
 ### 2. Monthly Bill & Subscription Audit (Derived Views)
 - Spot forgotten subscriptions, duplicate charges, and quiet price hikes automatically.
-- **Derived Views** process statements using deterministic Rust calculations outside the AI model, giving your household clean, verifiable summaries without feeding raw bank records into vendor training pipelines.
+- **Derived Views** process statements deterministically outside the AI model, giving your household clean, verifiable summaries without feeding raw bank records into vendor training pipelines.
 
 ### 3. 2-of-2 Elder-Care Co-Approval
 - Protect aging parents from high-dollar wire scams or coerced purchases without taking away their everyday independence:
@@ -33,5 +33,5 @@ Modern scams target families and older adults through realistic SMS delivery lin
 ### 4. Safer Everyday 2FA with Offline Signer
 - Replace cloud-synced authenticator apps with [OmniVault Signer](../guides/signer-user-guide.md):
   - **Zero network access**—codes never leave the phone over the internet.
-  - **15-second single-code reveal**—other codes remain masked (`••• •••`), and nothing is exposed to the clipboard.
-  - **Phishing-resistant QR check**—malformed or deceptive `otpauth://` links are caught before import.
+  - **Brief single-code reveal**—other codes remain masked (`••• •••`), and nothing is exposed to the clipboard.
+  - **Phishing-resistant QR check**—malformed or deceptive 2FA links are caught before import.

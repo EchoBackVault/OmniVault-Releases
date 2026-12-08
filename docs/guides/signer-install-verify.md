@@ -2,7 +2,7 @@
 
 **OmniVault Signer** (`signer-vX.Y.Z`) is a standalone, zero-`INTERNET` Android authenticator and hardware-backed cryptographic signer. Because it protects your 2FA secrets and recovery seed, **always verify the APK integrity and signing certificate fingerprint before creating any recovery seed.**
 
-> **Requirements:** Android 10+ (API 29+), 64-bit ARM (`arm64-v8a`) or `x86_64`, and a strong biometric lock (fingerprint or Class 3 face unlock) enrolled in Android Settings.
+> **Requirements:** Android 10+, 64-bit ARM (`arm64-v8a`) or `x86_64`, and a strong biometric lock (fingerprint or Class 3 face unlock) enrolled in Android Settings.
 >
 > **Preview Notice:** Preview builds use package ID `org.omnivault.signer.preview` (*"OmniVault Signer Preview"*) and a preview signing key. They install side by side with future production builds (`org.omnivault.signer`) and never collide. When production ships, migrate cleanly using your 24-word recovery seed and encrypted backup QR.
 
@@ -14,16 +14,17 @@
    - `omnivault-signer-preview-X.Y.Z.apk`
    - `SHA256SUMS`
    - `release-manifest.json` *(optional)*
-2. Verify the SHA-256 checksum and Sigstore build-provenance attestation (`gh >= 2.49`):
+2. Verify the SHA-256 checksum (and Sigstore build-provenance attestation if published for that release):
    ```bash
    sha256sum -c SHA256SUMS
+   # If a GitHub build-provenance attestation is published for the release:
    gh attestation verify omnivault-signer-preview-X.Y.Z.apk -R EchoBackVault/OmniVault-Releases
    ```
 3. *(Optional, if Android `build-tools` is installed)* Check the APK signing certificate directly:
    ```bash
    apksigner verify --print-certs omnivault-signer-preview-X.Y.Z.apk
    ```
-   > **Format note:** `apksigner` prints the certificate SHA-256 in **lowercase without colons** (`a1b2c3...`), whereas release notes display **uppercase with colons** (`A1:B2:C3:...`). Both represent the exact same 64 hex characters. Confirm they match the pinned fingerprint in the release notes and `release-manifest.json`.
+   > **Format note:** `apksigner` prints the certificate SHA-256 in **lowercase without colons** (`a1b2c3...`), whereas release notes display **uppercase with colons** (`A1:B2:C3:...`). Both represent the exact same 64 hex characters. Confirm they match the pinned fingerprint in the [README](../../README.md#pinned-signing-fingerprints--verification), release notes, and `release-manifest.json`.
 
 ---
 
@@ -61,7 +62,7 @@ Before creating your 24-word recovery seed or adding accounts:
 
 1. **Pin & verify the installed APK in AppVerifier:**
    - Install [AppVerifier](https://github.com/soupslurpr/AppVerifier).
-   - Add package `org.omnivault.signer.preview` with the signing certificate SHA-256 from the release notes / [README](../../README.md#pinned-signing-fingerprints--verification).
+   - Add package `org.omnivault.signer.preview` with the signing certificate SHA-256 from the [README](../../README.md#pinned-signing-fingerprints--verification).
    - Confirm AppVerifier reports a **match** after install and after every future update.
 2. **Verify Zero Network Permissions:**
    - Long-press the **OmniVault Signer** icon → **App info → Permissions** (and **Mobile data & Wi-Fi**).

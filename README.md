@@ -2,9 +2,9 @@
 
 **Private, verifiable AI browsing and hardware-rooted security—without trusting the AI model, leaking your files, or surrendering your devices.**
 
-OmniVault runs untrusted web sessions and autonomous tasks inside isolated, hardware-attested Confidential Cloud VMs (or local micro-VMs) with all security enforcement written in memory-safe Rust outside the AI model. Banking cookies, tax PDFs, and risky links never touch your laptop's disk—while every payment, external send, or confidential document release requires a hardware-verified tap on your phone.
+OmniVault runs untrusted web sessions and autonomous tasks inside isolated, hardware-attested cloud or local sandboxes with security enforcement written outside the AI model. Banking cookies, sensitive PDFs, and risky links never touch your laptop's disk—while every payment, external send, or confidential document release requires a hardware-verified tap on your phone.
 
-> **This repository is the official public distribution and user documentation hub for OmniVault releases.** Source code and internal engineering specifications are maintained privately.
+> **This repository is the official public distribution and user documentation hub for OmniVault releases.** Source code and internal engineering details are maintained privately.
 >
 > **Status — Early Testing Preview:** Current `signer-v*` releases are early **testing previews** (`org.omnivault.signer.preview`) intended for evaluation and verification only. Do not store real high-value production 2FA accounts until production releases launch.
 
@@ -16,12 +16,12 @@ Most AI browser agents and consumer security tools ask you to hand your real log
 
 | Capability | Typical Cloud / Local AI Agents | **OmniVault** |
 | :--- | :--- | :--- |
-| **Where risky web code runs** | Inside your local browser or shared vendor containers | **Disposable isolated VMs**—zero banking cookies or downloads ever saved to your personal device |
-| **Prompt-injection defense** | AI heuristics or prompt rules | **Deterministic Rust policy outside the model**—domain allowlists, origin taint tracking, and schema-pinned tools |
-| **Confidentiality of numbers & files** | Raw bank statements and screenshots sent to the LLM | **Derived Views & Zero-Knowledge Vault**—math and reconciliation run in Rust; raw sensitive records stay encrypted |
-| **Post-quantum protection** | Classical cryptography only | **Hybrid-Only Post-Quantum Cryptography** (`X25519MLKEM768`, `X-Wing`, `ML-DSA`, `SLH-DSA`) protecting against *Harvest Now, Decrypt Later* |
-| **Out-of-band approvals & kill switch** | In-browser popups or chat confirmations | **Dedicated mobile WYSIWYS approvals** + **`< 5 s` Biometric Hard Power Off** that wipes active cloud memory |
-| **TOTP / 2FA security** | Network-connected apps with cloud sync & clipboard leaks | **Zero-`INTERNET` Offline Signer**—hardware StrongBox/TEE lock, single-entry Rust decryption, no clipboard, no network permissions |
+| **Where risky web code runs** | Inside your local browser or shared vendor containers | **Disposable isolated sandboxes**—zero banking cookies or downloads saved to your personal device |
+| **Prompt-injection defense** | AI heuristics or prompt rules | **Deterministic policy enforcement outside the model**—domain allowlists and action gating |
+| **Confidentiality of numbers & files** | Raw bank statements and screenshots sent to the AI | **Derived Views & Zero-Knowledge Vault**—sensitive calculations run outside the AI; raw records stay encrypted |
+| **Post-quantum protection** | Classical cryptography only | **Hybrid Post-Quantum Cryptography** (NIST-standardized `ML-KEM`, `ML-DSA`, `SLH-DSA` paired with classical algorithms) against *Harvest Now, Decrypt Later* |
+| **Out-of-band approvals & kill switch** | In-browser popups or chat confirmations | **Dedicated mobile approvals** + **sub-5-second Biometric Hard Power Off** that wipes active cloud sessions |
+| **TOTP / 2FA security** | Network-connected apps with cloud sync & clipboard leaks | **Zero-`INTERNET` Offline Signer**—hardware-backed biometric lock, single-code reveal, no clipboard, no network permissions |
 
 ---
 
@@ -42,7 +42,7 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 
 ### Important Notes for Updaters & Obtainium Users
 
-- **No single repo-wide "Latest" release:** Because four components share this repository, `/releases/latest` only points to whichever non-prerelease component happened to publish most recently. Always pick the release matching the component tag prefix you want (e.g., `signer-v*`, `desktop-v*`, `mcp-safe-browser-v*`).
+- **No single repo-wide "Latest" release:** Because multiple components share this repository, `/releases/latest` only points to whichever non-prerelease component happened to publish most recently. Always pick the release matching the component tag prefix you want (e.g., `signer-v*`, `desktop-v*`, `mcp-safe-browser-v*`).
 - **Preview builds:** Preview releases are marked as **Pre-release**.
   - `OmniVault Signer Preview` uses package ID `org.omnivault.signer.preview` and a dedicated preview signing key so it installs safely alongside future production builds without conflicts.
 - **Obtainium setup (Android Signer / Companion):** Because Desktop or CLI releases in this repository can sit above the newest mobile APK release:
@@ -65,9 +65,9 @@ Every release includes `SHA256SUMS` (and GitHub Sigstore build-provenance attest
 | Channel | Package ID | Signing Certificate SHA-256 | Status |
 | :--- | :--- | :--- | :--- |
 | **Signer Preview** | `org.omnivault.signer.preview` | `7E:90:45:A8:20:2D:CD:C8:8F:FB:A7:77:0C:1D:C5:66:4C:53:DD:27:40:95:3C:B6:42:3A:70:64:AC:59:8A:6A` | **Under testing (`signer-v0.1.0`+)** — evaluation only; do not store real high-value production seeds |
-| **Signer Production** | `org.omnivault.signer` | *To be published with triple-anchor PQC release signing* | Planned |
+| **Signer Production** | `org.omnivault.signer` | *To be published with post-quantum release verification* | Planned |
 
-See [Verification & Release Keys](./docs/guides/verification-and-keys.md) for step-by-step verification commands (`sha256sum`, `gh attestation verify`, `apksigner`, `AppVerifier`, and upcoming triple-anchor PQC signatures).
+See [Verification & Release Keys](./docs/guides/verification-and-keys.md) for step-by-step verification commands (`sha256sum`, `gh attestation verify`, `apksigner`, `AppVerifier`, and upcoming post-quantum signatures).
 
 ---
 
@@ -75,7 +75,7 @@ See [Verification & Release Keys](./docs/guides/verification-and-keys.md) for st
 
 ### Use Cases
 - [Regulated Professionals (CPAs, Attorneys, Advisors)](./docs/use-cases/professionals.md) — Zero local client files, Derived Views, and hardware-attested privacy
-- [Travelers & Executives](./docs/use-cases/travel-and-executives.md) — Travel Mode, border/theft protection, and `< 5 s` Hard Power Off
+- [Travelers & Executives](./docs/use-cases/travel-and-executives.md) — Travel Mode, border/theft protection, and rapid Hard Power Off
 - [Households & Elder Care](./docs/use-cases/household-and-elders.md) — Safe Open for suspicious links, subscription/bill audits, and 2-of-2 Co-Approval
 - [Developers & AI Coding Agents (MCP Safe Browser)](./docs/use-cases/developers-mcp.md) — Prompt-injection-resistant browser tooling for Claude Code, Cursor, and Codex
 

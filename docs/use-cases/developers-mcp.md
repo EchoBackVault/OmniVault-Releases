@@ -9,20 +9,20 @@
 Giving an AI coding agent a headless browser on your workstation creates severe attack paths:
 - **Indirect prompt injection:** A malicious README, issue comment, or webpage instructs the agent to read `~/.ssh`, `~/.aws`, or local repo secrets and exfiltrate them via an HTTP request or form submission.
 - **Local network pivoting (`SSRF`):** A browser running on your host can probe `localhost`, `127.0.0.1`, corporate intranet portals, or cloud metadata endpoints.
-- **Tool-schema tampering:** Untrusted websites exposing dynamic tool definitions can silently mutate tool schemas mid-session.
+- **Tool-schema tampering:** Untrusted websites exposing dynamic tool definitions can silently mutate tool behavior mid-session.
 
 ---
 
 ## What MCP Safe Browser Provides
 
-**MCP Safe Browser** (`mcp-safe-browser-vX.Y.Z`) is a standalone CLI implementing the **Model Context Protocol (`2026-07-28`)** over `stdio` or loopback HTTP—built to drop straight into **Claude Code**, **Cursor**, **Codex**, and other MCP clients.
+**MCP Safe Browser** (`mcp-safe-browser-vX.Y.Z`) is a standalone CLI implementing the **Model Context Protocol (MCP)**—built to drop straight into **Claude Code**, **Cursor**, **Codex**, and other MCP clients.
 
 ### Key Security Guarantees
-- **No `--no-sandbox` shortcuts:** Every browser session runs inside a hardware-virtualized micro-VM or attested cloud enclave with Chromium's full internal sandbox enabled. Unknown or unsafe bypass flags are rejected fail-closed.
-- **Deterministic Rust policy outside the LLM:**
-  - **Deny-by-default egress:** Agent mode enforces explicit domain allowlists, pinned DNS, and private-IP/loopback blocking.
-  - **Origin taint tracking:** Content fetched from untrusted origins is tainted; sensitive actions cannot silently use tainted inputs without explicit user approval.
-  - **Schema-pinned WebMCP tools:** Site-exposed WebMCP tool schemas are origin-bound, hash-pinned, and default to sensitive/write gating.
+- **Full sandbox isolation:** Every browser session runs inside a hardware-isolated sandbox with full browser security controls enforced. Unsafe sandbox-bypass flags are refused.
+- **Deterministic policy enforcement outside the AI:**
+  - **Deny-by-default outbound access:** Agent browsing enforces explicit domain allowlists and blocks local/private network access.
+  - **Untrusted-content gating:** Content fetched from untrusted web pages cannot silently trigger sensitive actions or reach unapproved destinations without explicit user approval.
+  - **Pinned external tool behavior:** Site-exposed agent tools are constrained and gated against silent tampering.
 - **Zero host credential leakage:** Your personal Chrome/Firefox cookies, SSH keys, and host environment remain completely unreachable from the browser sandbox.
 - **Ephemeral sessions:** Cookies, caches, and temporary downloads are destroyed when the session closes.
 

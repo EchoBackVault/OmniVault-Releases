@@ -1,6 +1,6 @@
 # OmniVault Desktop Client — Install & Power Control
 
-The **OmniVault Desktop** client (`desktop-vX.Y.Z`) is a lightweight, low-privilege thin client. Unlike conventional AI browsers, it **never bundles Chromium or executes untrusted web pages locally**—all browsing runs inside your isolated Confidential Cloud VM or local micro-VM, streaming safe pixels and crisp native text views to your screen.
+The **OmniVault Desktop** client (`desktop-vX.Y.Z`) is a lightweight, low-privilege thin client. Unlike conventional AI browsers, it **never bundles a local browser engine or executes untrusted web pages locally**—all browsing runs inside your isolated Confidential Cloud VM or local isolated VM, streaming safe visuals and crisp native views to your screen.
 
 ---
 
@@ -23,7 +23,7 @@ The **OmniVault Desktop** client (`desktop-vX.Y.Z`) is a lightweight, low-privil
      Get-FileHash .\omnivault-desktop-X.Y.Z-windows-x64.msi -Algorithm SHA256
      # Compare the output hash with the matching line in SHA256SUMS
      ```
-4. *(Optional, recommended)* Verify GitHub build provenance:
+4. *(Optional, when build provenance is published)* Verify GitHub build provenance:
    ```bash
    gh attestation verify omnivault-desktop-X.Y.Z-windows-x64.msi -R EchoBackVault/OmniVault-Releases
    ```
@@ -34,10 +34,10 @@ The **OmniVault Desktop** client (`desktop-vX.Y.Z`) is a lightweight, low-privil
 
 ## 2. Why the Desktop Client Is Built Differently
 
-- **No local browser attack surface:** Web pages, JavaScript, PDFs, and media codecs never execute inside the desktop app.
+- **No local browser attack surface:** Web pages, scripts, PDFs, and media codecs never execute inside the desktop app.
 - **Zero local sensitive footprint:** Banking cookies, session tokens, and downloaded documents remain inside your isolated sandbox—never in `~/Downloads`.
-- **Screen-capture exclusion & Host Sentinel:** Native window hardening helps shield sensitive displays from local capture, while a read-only local **Host Sentinel** alerts you to unexpected host anomalies and offers one-click **Safe Lockdown**.
-- **At-least-one-biometric security:** High-trust desktop unlocks (such as **PSC Mode**) require hardware biometrics (`Windows Hello` / `Touch ID` / FIDO2 biometric security key) or a paired phone biometric confirmation—never a weak password alone.
+- **Screen-capture protection & device health alerts:** Native window hardening shields sensitive displays from unauthorized local capture, and local health checks alert you to suspicious device activity with one-click lockdown.
+- **Hardware biometric protection:** High-trust desktop sessions require hardware biometrics (`Windows Hello` / `Touch ID` / FIDO2 biometric security key) or a paired phone biometric confirmation—never a weak password alone.
 - **High-trust actions stay on your phone:** Financial authorizations, zero-knowledge vault releases, and Hard Power Off are intentionally separated from the desktop and enforced on your phone's own screen ([Companion](./companion-guide.md) / [Signer](./signer-user-guide.md)).
 
 ---
@@ -51,5 +51,5 @@ OmniVault gives you explicit, verifiable control over when your cloud environmen
 | **`Active`** | Interactive Confidential VM + active session display | Normal daily browsing, Derived Views, and task execution |
 | **`Parked`** | Interactive VM stopped (`$0/hr` idle compute); scheduled read-only background checks may run | Between active sessions during the day |
 | **`Automation Paused`** | All background scheduled automation halted | When you want zero background activity while keeping your configuration intact |
-| **`Hard Power Off`** | All active cloud VMs wiped and powered off in `< 5 s` (with optional OAuth revocation and signed `active_vms = 0` receipt) | Suspected laptop theft/compromise, emergencies, or before high-risk travel (triggered from your phone) |
+| **`Hard Power Off`** | All active cloud VMs wiped and powered off in seconds (with optional token revocation and signed shutdown confirmation) | Suspected laptop theft/compromise, emergencies, or before high-risk travel (triggered from your phone) |
 | **`Travel Mode`** | Scheduled `Hard Power Off` window for trips—carrying zero sensitive files or keys on travel devices | International travel, border crossings, or temporary hardware use |

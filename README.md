@@ -5,6 +5,8 @@
 OmniVault runs untrusted web sessions and autonomous tasks inside isolated, hardware-attested Confidential Cloud VMs (or local micro-VMs) with all security enforcement written in memory-safe Rust outside the AI model. Banking cookies, tax PDFs, and risky links never touch your laptop's disk—while every payment, external send, or confidential document release requires a hardware-verified tap on your phone.
 
 > **This repository is the official public distribution and user documentation hub for OmniVault releases.** Source code and internal engineering specifications are maintained privately.
+>
+> **Status — Early Testing Preview:** Current `signer-v*` releases are early **testing previews** (`org.omnivault.signer.preview`) intended for evaluation and verification only. Do not store real high-value production 2FA accounts until production releases launch.
 
 ---
 
@@ -56,13 +58,13 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 
 ## Pinned Signing Fingerprints & Verification
 
-Every release includes `SHA256SUMS` and (for binary builds with provenance) a GitHub Sigstore build-provenance attestation verifiable via `gh attestation verify`.
+Every release includes `SHA256SUMS` (and GitHub Sigstore build-provenance attestations when built via CI workflows).
 
-> **Preview Status:** `OmniVault Signer` is currently distributed on the **preview** channel (`org.omnivault.signer.preview`). Once the first signed preview release is published, its verified APK signing certificate SHA-256 fingerprint will be pinned here and mirrored outside GitHub for independent verification.
+> **Preview / Testing Status:** `OmniVault Signer` is currently on the **early testing preview** channel (`org.omnivault.signer.preview`, starting at `signer-v0.1.0`). Mirror and cross-check the pinned certificate fingerprint below outside GitHub before creating any recovery seed.
 
 | Channel | Package ID | Signing Certificate SHA-256 | Status |
 | :--- | :--- | :--- | :--- |
-| **Signer Preview** | `org.omnivault.signer.preview` | *Pending first `signer-v*` release (check release notes + `release-manifest.json`)* | Preview only — do not store high-value production seeds until verified |
+| **Signer Preview** | `org.omnivault.signer.preview` | `7E:90:45:A8:20:2D:CD:C8:8F:FB:A7:77:0C:1D:C5:66:4C:53:DD:27:40:95:3C:B6:42:3A:70:64:AC:59:8A:6A` | **Under testing (`signer-v0.1.0`+)** — evaluation only; do not store real high-value production seeds |
 | **Signer Production** | `org.omnivault.signer` | *To be published with triple-anchor PQC release signing* | Planned |
 
 See [Verification & Release Keys](./docs/guides/verification-and-keys.md) for step-by-step verification commands (`sha256sum`, `gh attestation verify`, `apksigner`, `AppVerifier`, and upcoming triple-anchor PQC signatures).

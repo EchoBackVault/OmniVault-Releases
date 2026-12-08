@@ -1,5 +1,5 @@
 # Ensure the public releases repository contains only user-facing documentation,
-# valid relative links, and zero committed binaries, keys, or private source code.
+# valid relative links, and zero committed binaries, keys, secrets, or private source code.
 name: repo-hygiene
 
 on:
@@ -22,10 +22,20 @@ jobs:
       - name: Verify no binaries, keys, or source code are committed
         run: |
           set -euo pipefail
-          forbidden=$(git ls-files | grep -E '\.(apk|aab|msi|exe|dmg|pkg|AppImage|deb|rpm|tar\.gz|zip|sig|jks|keystore|p12|pem|key|rs|kt|kts|swift)$|^(Cargo\.(toml|lock)|package(-lock)?\.json)$' || true)
+          forbidden=$(git ls-files | grep -E '\.(apk|aab|msi|exe|dmg|pkg|AppImage|deb|rpm|tar\.gz|zip|sig|jks|keystore|p12|pem|key|asc|gpg|pgp|rs|kt|kts|swift)$|^(Cargo\.(toml|lock)|package(-lock)?\.json)$' || true)
           if [[ -n "$forbidden" ]]; then
             echo "::error::Forbidden binary, key, or source file committed to public releases repo:"
             echo "$forbidden"
+            exit 1
+          fi
+
+      - name: Verify no private keys, tokens, or signing secrets appear in tracked text
+        run: |
+          set -euo pipefail
+          leaks=$(git grep -nE 'BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|storePassword|keyPassword|SIGNER_KEYSTORE_BASE64' -- ':!.github/workflows/repo-hygiene.yml' || true)
+          if [[ -n "$leaks" ]]; then
+            echo "::error::Potential secret or private key material found in tracked files:"
+            echo "$leaks"
             exit 1
           fi
 

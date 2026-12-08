@@ -48,7 +48,8 @@ Because multiple OmniVault components (`desktop-v*`, `mcp-safe-browser-v*`, etc.
    ^omnivault-signer-preview-.*\.apk$
    ```
 4. Enable **Fallback to older releases** in Obtainium settings. *(This ensures Obtainium continues scanning past any newer Desktop or CLI releases in the repo feed until it finds the latest `omnivault-signer-preview-*.apk`.)*
-5. **Always re-verify in AppVerifier** after every install or update.
+5. **When checking for updates:** on Obtainium's main **Apps** screen, **pull down to refresh** so it fetches the latest release details properly.
+6. **Always re-verify in AppVerifier** after every install or update.
 
 ### Method C: Direct Browser Download on Phone (Least Preferred)
 1. First check **Settings → Apps → Special app access → All files access** and confirm no untrusted app has broad storage access.

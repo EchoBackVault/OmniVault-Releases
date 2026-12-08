@@ -57,9 +57,13 @@ jobs:
           out="$RUNNER_TEMP/release-verify"
           rm -rf "$out" && mkdir -p "$out"
 
-          meta_json=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,isLatest,assets)
+          meta_json=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft,isPrerelease,assets)
           is_prerelease=$(echo "$meta_json" | jq -r '.isPrerelease')
-          is_latest=$(echo "$meta_json" | jq -r '.isLatest')
+          latest_tag=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.tag_name // empty' 2>/dev/null || true)
+          is_latest="false"
+          if [[ "$latest_tag" == "$TAG" ]]; then
+            is_latest="true"
+          fi
           echo "Release metadata: isPrerelease=$is_prerelease, isLatest=$is_latest"
 
           gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D "$out"

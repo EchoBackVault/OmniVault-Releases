@@ -59,4 +59,4 @@ Classical signatures alone remain vulnerable to future quantum computers. For Om
 | **Lattice Post-Quantum** | `ML-DSA` *(NIST FIPS 204)* | Post-quantum lattice authentication |
 | **Hash-Based Post-Quantum** | `SLH-DSA` *(NIST FIPS 205)* | Stateless hash-based root & release anchor (survives even a future break of both curves and lattices) |
 
-> **Current Status:** Preview releases (`omnivault-signer-preview-*`, etc.) use classical APK v3 signing and `SHA256SUMS` (`release-manifest.json` explicitly reports preview status). Production releases will enforce full multi-family post-quantum verification against pinned out-of-band public keys.
+> **Current Status:** Current releases (`omnivault-signer-preview-*`, etc.) use classical APK v3 signing and `SHA256SUMS` (`release-manifest.json` reports the channel). Production releases will enforce full multi-family post-quantum verification against pinned out-of-band public keys.

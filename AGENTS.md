@@ -28,7 +28,7 @@ Four components share this public repository. A release may ship one component o
 
 | Component | Tag Pattern | Expected Assets | Release Flags |
 | :--- | :--- | :--- | :--- |
-| **Signer** *(preview)* | `signer-vX.Y.Z` | `omnivault-signer-preview-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | `--prerelease`, `--latest=false` |
+| **Signer** *(beta, regular release)* | `signer-vX.Y.Z` | `omnivault-signer-preview-X.Y.Z.apk` (file name keeps `preview` for update continuity), `SHA256SUMS`, `release-manifest.json` | `--latest=false` (no `--prerelease`) |
 | **Companion** *(preview)* | `companion-vX.Y.Z` | `omnivault-companion-preview-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | `--prerelease`, `--latest=false` |
 | **Desktop** | `desktop-vX.Y.Z` | `omnivault-desktop-X.Y.Z-*` (`.msi`, `.dmg`, `.AppImage`/`.deb`), `SHA256SUMS` | `--latest=false` |
 | **MCP Safe Browser** | `mcp-safe-browser-vX.Y.Z` | `omnivault-mcp-safe-browser-X.Y.Z-*` (`.tar.gz`, `.tar.xz`, `.zip`), `SHA256SUMS` | `--latest=false` |

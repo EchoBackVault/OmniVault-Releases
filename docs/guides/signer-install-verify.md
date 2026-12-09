@@ -4,7 +4,7 @@
 
 > **Requirements:** Android 10+, 64-bit ARM (`arm64-v8a`) or `x86_64`, and a strong biometric lock (fingerprint or Class 3 face unlock) enrolled in Android Settings.
 >
-> **Preview Notice:** Preview builds use package ID `org.omnivault.signer.preview` (*"OmniVault Signer Preview"*) and a preview signing key. They install side by side with future production builds (`org.omnivault.signer`) and never collide. When production ships, migrate cleanly using your 24-word recovery seed and encrypted backup QR.
+> **Beta Notice:** The initial release line uses package ID `org.omnivault.signer.preview` and a dedicated signing key; the APK file name keeps the `preview` suffix so in-place updates keep working. They install side by side with future production builds (`org.omnivault.signer`) and never collide. When production ships, migrate cleanly using your 24-word recovery seed and encrypted backup QR.
 
 ---
 
@@ -14,11 +14,9 @@
    - `omnivault-signer-preview-X.Y.Z.apk`
    - `SHA256SUMS`
    - `release-manifest.json` *(optional)*
-2. Verify the SHA-256 checksum (and Sigstore build-provenance attestation if published for that release):
+2. Verify the SHA-256 checksum:
    ```bash
    sha256sum -c SHA256SUMS
-   # If a GitHub build-provenance attestation is published for the release:
-   gh attestation verify omnivault-signer-preview-X.Y.Z.apk -R EchoBackVault/OmniVault-Releases
    ```
 3. *(Optional, if Android `build-tools` is installed)* Check the APK signing certificate directly:
    ```bash
@@ -42,7 +40,7 @@ Installing over USB via `adb` avoids placing the APK in Android's shared `/sdcar
 ### Method B: Obtainium (Connected Phones Only — Never Air-Gapped Phones)
 Because multiple OmniVault components (`desktop-v*`, `mcp-safe-browser-v*`, etc.) share this repository, configure Obtainium carefully so Desktop or CLI releases do not hide newer Signer releases:
 1. Add App URL: `https://github.com/EchoBackVault/OmniVault-Releases`
-2. Enable **Include pre-releases** (for preview releases).
+2. Enable **Include pre-releases** (recommended, so no release is hidden).
 3. Set **Filter APKs by regular expression** to:
    ```regex
    ^omnivault-signer-preview-.*\.apk$

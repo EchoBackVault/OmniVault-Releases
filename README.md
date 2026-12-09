@@ -6,7 +6,7 @@ OmniVault runs untrusted web sessions and autonomous tasks inside isolated, hard
 
 > **This repository is the official public distribution and user documentation hub for OmniVault releases.** Source code and internal engineering details are maintained privately.
 >
-> **Status — Early Testing Preview:** Current `signer-v*` releases are early **testing previews** (`org.omnivault.signer.preview`) intended for evaluation and verification only. Do not store real high-value production 2FA accounts until production releases launch.
+> **Status — Initial Release (Beta):** `signer-v*` releases are the initial public releases of OmniVault Signer. Expect frequent updates, bug fixes, and occasional big changes. Keep your 24-word recovery seed and encrypted backup safe, and re-verify the pinned certificate after every update.
 
 ---
 
@@ -33,7 +33,7 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 
 | Component | Purpose | Tag Pattern | Release Assets | Guide |
 | :--- | :--- | :--- | :--- | :--- |
-| **OmniVault Signer** *(Android Preview)* | Zero-`INTERNET` offline TOTP vault & hardware-backed signer | `signer-vX.Y.Z` | `omnivault-signer-preview-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | [Install & Verify](./docs/guides/signer-install-verify.md) · [User Guide](./docs/guides/signer-user-guide.md) |
+| **OmniVault Signer** *(Android, Beta)* | Zero-`INTERNET` offline TOTP vault & hardware-backed signer | `signer-vX.Y.Z` | `omnivault-signer-preview-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | [Install & Verify](./docs/guides/signer-install-verify.md) · [User Guide](./docs/guides/signer-user-guide.md) |
 | **OmniVault Companion** *(Preview)* | Online mobile push-approval & Hard Power Off app | `companion-vX.Y.Z` | `omnivault-companion-preview-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | [Companion Guide](./docs/guides/companion-guide.md) |
 | **OmniVault Desktop** | Thin desktop client (no local browser engine) | `desktop-vX.Y.Z` | `omnivault-desktop-X.Y.Z-windows-x64.msi`, `.dmg`, `.AppImage`/`.deb`, `SHA256SUMS` | [Desktop Install](./docs/guides/desktop-install.md) |
 | **MCP Safe Browser** | Prompt-injection-resistant MCP browser CLI for coding agents | `mcp-safe-browser-vX.Y.Z` | CLI tarballs / zips, `SHA256SUMS` | [Developers & MCP](./docs/use-cases/developers-mcp.md) |
@@ -43,16 +43,17 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 ### Important Notes for Updaters & Obtainium Users
 
 - **No single repo-wide "Latest" release:** Because multiple components share this repository, `/releases/latest` only points to whichever non-prerelease component happened to publish most recently. Always pick the release matching the component tag prefix you want (e.g., `signer-v*`, `desktop-v*`, `mcp-safe-browser-v*`).
-- **Preview builds:** Preview releases are marked as **Pre-release**.
-  - `OmniVault Signer Preview` uses package ID `org.omnivault.signer.preview` and a dedicated preview signing key so it installs safely alongside future production builds without conflicts.
+- **Signer releases:** Signer releases are regular (non-pre-release) GitHub releases, but are never marked repo-wide "Latest". The Companion remains a **Pre-release** preview.
+  - `OmniVault Signer` uses package ID `org.omnivault.signer.preview` and a dedicated preview signing key so it installs safely alongside future production builds without conflicts.
 - **Obtainium setup (Android Signer / Companion):** Because Desktop or CLI releases in this repository can sit above the newest mobile APK release:
   1. Add repository URL: `https://github.com/EchoBackVault/OmniVault-Releases`
-  2. Enable **Include pre-releases** (for preview builds).
+  2. Enable **Include pre-releases** (needed for Companion preview builds; harmless for Signer).
   3. Set **Filter APKs by regular expression**:
      - Signer Preview: `^omnivault-signer-preview-.*\.apk$`
      - Companion Preview: `^omnivault-companion-preview-.*\.apk$`
   4. Enable **"Fallback to older releases"** in Obtainium so newer Desktop/CLI releases do not block APK update detection.
-  5. Always re-verify the installed APK fingerprint in **AppVerifier** after every install or update.
+  5. On Obtainium's main **Apps** screen, **pull down to refresh** so new release info is fetched properly.
+  6. Always re-verify the installed APK fingerprint in **AppVerifier** after every install or update.
 
 ---
 
@@ -60,7 +61,7 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 
 Every release includes `SHA256SUMS` (and GitHub Sigstore build-provenance attestations when built via CI workflows).
 
-> **Preview / Testing Status:** `OmniVault Signer` is currently on the **early testing preview** channel (`org.omnivault.signer.preview`, starting at `signer-v0.1.0`). Mirror and cross-check the pinned certificate fingerprint below outside GitHub before creating any recovery seed.
+> **Status:** `OmniVault Signer` is in its initial **Beta** release line (`org.omnivault.signer.preview`). Mirror and cross-check the pinned certificate fingerprint below outside GitHub before creating any recovery seed.
 
 | Channel | Package ID | Signing Certificate SHA-256 | Status |
 | :--- | :--- | :--- | :--- |

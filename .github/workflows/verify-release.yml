@@ -91,7 +91,7 @@ jobs:
                 exit 1
               fi
 
-              if [[ "$channel" == "preview" && "$is_prerelease" != "true" ]]; then
+              if [[ "$channel" == "preview" && "$COMPONENT" != "signer" && "$is_prerelease" != "true" ]]; then
                 echo "::error::Preview release $TAG MUST be marked as --prerelease"
                 exit 1
               fi

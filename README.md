@@ -33,7 +33,7 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 
 | Component | Purpose | Tag Pattern | Release Assets | Guide |
 | :--- | :--- | :--- | :--- | :--- |
-| **OmniVault Signer** *(Android, Beta)* | Zero-`INTERNET` offline TOTP vault & hardware-backed signer | `signer-vX.Y.Z` | `omnivault-signer-preview-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | [Install & Verify](./docs/guides/signer-install-verify.md) · [User Guide](./docs/guides/signer-user-guide.md) |
+| **OmniVault Signer** *(Android, Beta)* | Zero-`INTERNET` offline TOTP vault & hardware-backed signer | `signer-vX.Y.Z` | `omnivault-signer-X.Y.Z-beta.apk`, `SHA256SUMS`, `release-manifest.json` | [Install & Verify](./docs/guides/signer-install-verify.md) · [User Guide](./docs/guides/signer-user-guide.md) |
 | **OmniVault Companion** *(Preview)* | Online mobile push-approval & Hard Power Off app | `companion-vX.Y.Z` | `omnivault-companion-preview-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | [Companion Guide](./docs/guides/companion-guide.md) |
 | **OmniVault Desktop** | Thin desktop client (no local browser engine) | `desktop-vX.Y.Z` | `omnivault-desktop-X.Y.Z-windows-x64.msi`, `.dmg`, `.AppImage`/`.deb`, `SHA256SUMS` | [Desktop Install](./docs/guides/desktop-install.md) |
 | **MCP Safe Browser** | Prompt-injection-resistant MCP browser CLI for coding agents | `mcp-safe-browser-vX.Y.Z` | CLI tarballs / zips, `SHA256SUMS` | [Developers & MCP](./docs/use-cases/developers-mcp.md) |
@@ -44,12 +44,12 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 
 - **No single repo-wide "Latest" release:** Because multiple components share this repository, `/releases/latest` only points to whichever non-prerelease component happened to publish most recently. Always pick the release matching the component tag prefix you want (e.g., `signer-v*`, `desktop-v*`, `mcp-safe-browser-v*`).
 - **Signer releases:** Signer releases are regular (non-pre-release) GitHub releases, but are never marked repo-wide "Latest". The Companion remains a **Pre-release** preview.
-  - `OmniVault Signer` uses package ID `org.omnivault.signer.preview` and a dedicated preview signing key so it installs safely alongside future production builds without conflicts.
+  - `OmniVault Signer` uses package ID `org.omnivault.signer` and its own production signing key.
 - **Obtainium setup (Android Signer / Companion):** Because Desktop or CLI releases in this repository can sit above the newest mobile APK release:
   1. Add repository URL: `https://github.com/EchoBackVault/OmniVault-Releases`
   2. Enable **Include pre-releases** (needed for Companion preview builds; harmless for Signer).
   3. Set **Filter APKs by regular expression**:
-     - Signer Preview: `^omnivault-signer-preview-.*\.apk$`
+     - Signer: `^omnivault-signer-[0-9].*\.apk$`
      - Companion Preview: `^omnivault-companion-preview-.*\.apk$`
   4. Enable **"Fallback to older releases"** in Obtainium so newer Desktop/CLI releases do not block APK update detection.
   5. On Obtainium's main **Apps** screen, **pull down to refresh** so new release info is fetched properly.
@@ -61,12 +61,11 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 
 Every release includes `SHA256SUMS` (and GitHub Sigstore build-provenance attestations when built via CI workflows).
 
-> **Status:** `OmniVault Signer` is in its initial **Beta** release line (`org.omnivault.signer.preview`). Mirror and cross-check the pinned certificate fingerprint below outside GitHub before creating any recovery seed.
+> **Status:** `OmniVault Signer` is in its initial **Beta** release line (`org.omnivault.signer`). Mirror and cross-check the pinned certificate fingerprint below outside GitHub before creating any recovery seed.
 
 | Channel | Package ID | Signing Certificate SHA-256 | Status |
 | :--- | :--- | :--- | :--- |
-| **Signer Preview** | `org.omnivault.signer.preview` | `7E:90:45:A8:20:2D:CD:C8:8F:FB:A7:77:0C:1D:C5:66:4C:53:DD:27:40:95:3C:B6:42:3A:70:64:AC:59:8A:6A` | **Under testing (`signer-v0.1.0`+)** — evaluation only; do not store real high-value production seeds |
-| **Signer Production** | `org.omnivault.signer` | *To be published with post-quantum release verification* | Planned |
+| **OmniVault Signer** | `org.omnivault.signer` | `69:50:47:34:EB:7C:14:C2:A2:F8:64:C8:64:10:CE:0F:5F:CF:B2:F2:4A:8A:6F:A0:C8:47:C6:3B:49:8C:E8:F8` | **Beta** (`signer-v*`, regular releases) |
 
 See [Verification & Release Keys](./docs/guides/verification-and-keys.md) for step-by-step verification commands (`sha256sum`, `gh attestation verify`, `apksigner`, `AppVerifier`, and upcoming post-quantum signatures).
 

@@ -36,7 +36,7 @@ Android releases include `release-manifest.json` containing the parsed package I
 
 ### Check with `apksigner` (Desktop)
 ```bash
-apksigner verify --verbose --print-certs omnivault-signer-preview-X.Y.Z.apk
+apksigner verify --verbose --print-certs omnivault-signer-X.Y.Z-beta.apk
 ```
 Verify that:
 - **APK Signature Scheme v3** is **true** and **v1 scheme** is **false** (legacy v1 JAR signatures are never used, preventing ZIP-append tampering).
@@ -44,7 +44,7 @@ Verify that:
 
 ### Check on Phone with AppVerifier
 1. Install [AppVerifier](https://github.com/soupslurpr/AppVerifier).
-2. Add the package ID (`org.omnivault.signer.preview`) and the published certificate SHA-256.
+2. Add the package ID (`org.omnivault.signer`) and the published certificate SHA-256.
 3. Confirm the installed APK matches **before** creating any recovery seed, and re-verify after every update.
 
 ---
@@ -59,4 +59,4 @@ Classical signatures alone remain vulnerable to future quantum computers. For Om
 | **Lattice Post-Quantum** | `ML-DSA` *(NIST FIPS 204)* | Post-quantum lattice authentication |
 | **Hash-Based Post-Quantum** | `SLH-DSA` *(NIST FIPS 205)* | Stateless hash-based root & release anchor (survives even a future break of both curves and lattices) |
 
-> **Current Status:** Current releases (`omnivault-signer-preview-*`, etc.) use classical APK v3 signing and `SHA256SUMS` (`release-manifest.json` reports the channel). Production releases will enforce full multi-family post-quantum verification against pinned out-of-band public keys.
+> **Current Status:** Current releases (`omnivault-signer-*`, etc.) use classical APK v3 signing and `SHA256SUMS` (`release-manifest.json` reports the channel). Production releases will enforce full multi-family post-quantum verification against pinned out-of-band public keys.

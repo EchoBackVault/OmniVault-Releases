@@ -4,14 +4,14 @@
 
 > **Requirements:** Android 10+, 64-bit ARM (`arm64-v8a`) or `x86_64`, and a strong biometric lock (fingerprint or Class 3 face unlock) enrolled in Android Settings.
 >
-> **Beta Notice:** The initial release line uses package ID `org.omnivault.signer.preview` and a dedicated signing key; the APK file name keeps the `preview` suffix so in-place updates keep working. They install side by side with future production builds (`org.omnivault.signer`) and never collide. When production ships, migrate cleanly using your 24-word recovery seed and encrypted backup QR.
+> **Beta Notice:** OmniVault Signer (`org.omnivault.signer`) is in its initial Beta release line. If you used the earlier Signer Preview (`org.omnivault.signer`), it is a separate, retired app: move your codes with your 24-word recovery seed and encrypted backup QR, then uninstall the preview only after the restore is verified.
 
 ---
 
 ## 1. Download & Verify on a Computer (Recommended)
 
 1. From the [Releases page](https://github.com/EchoBackVault/OmniVault-Releases/releases), open the latest `signer-vX.Y.Z` release and download:
-   - `omnivault-signer-preview-X.Y.Z.apk`
+   - `omnivault-signer-X.Y.Z-beta.apk`
    - `SHA256SUMS`
    - `release-manifest.json` *(optional)*
 2. Verify the SHA-256 checksum:
@@ -20,7 +20,7 @@
    ```
 3. *(Optional, if Android `build-tools` is installed)* Check the APK signing certificate directly:
    ```bash
-   apksigner verify --print-certs omnivault-signer-preview-X.Y.Z.apk
+   apksigner verify --print-certs omnivault-signer-X.Y.Z-beta.apk
    ```
    > **Format note:** `apksigner` prints the certificate SHA-256 in **lowercase without colons** (`a1b2c3...`), whereas release notes display **uppercase with colons** (`A1:B2:C3:...`). Both represent the exact same 64 hex characters. Confirm they match the pinned fingerprint in the [README](../../README.md#pinned-signing-fingerprints--verification), release notes, and `release-manifest.json`.
 
@@ -33,7 +33,7 @@ Installing over USB via `adb` avoids placing the APK in Android's shared `/sdcar
 1. Temporarily enable **Developer options → USB debugging** on the phone.
 2. Run:
    ```bash
-   adb install omnivault-signer-preview-X.Y.Z.apk
+   adb install omnivault-signer-X.Y.Z-beta.apk
    ```
 3. Turn **USB debugging** back **off** immediately after installing.
 
@@ -43,7 +43,7 @@ Because multiple OmniVault components (`desktop-v*`, `mcp-safe-browser-v*`, etc.
 2. Enable **Include pre-releases** (recommended, so no release is hidden).
 3. Set **Filter APKs by regular expression** to:
    ```regex
-   ^omnivault-signer-preview-.*\.apk$
+   ^omnivault-signer-[0-9].*\.apk$
    ```
 4. Enable **Fallback to older releases** in Obtainium settings. *(This ensures Obtainium continues scanning past any newer Desktop or CLI releases in the repo feed until it finds the latest `omnivault-signer-preview-*.apk`.)*
 5. **When checking for updates:** on Obtainium's main **Apps** screen, **pull down to refresh** so it fetches the latest release details properly.
@@ -61,7 +61,7 @@ Before creating your 24-word recovery seed or adding accounts:
 
 1. **Pin & verify the installed APK in AppVerifier:**
    - Install [AppVerifier](https://github.com/soupslurpr/AppVerifier).
-   - Add package `org.omnivault.signer.preview` with the signing certificate SHA-256 from the [README](../../README.md#pinned-signing-fingerprints--verification).
+   - Add package `org.omnivault.signer` with the signing certificate SHA-256 from the [README](../../README.md#pinned-signing-fingerprints--verification).
    - Confirm AppVerifier reports a **match** after install and after every future update.
 2. **Verify Zero Network Permissions:**
    - Long-press the **OmniVault Signer** icon → **App info → Permissions** (and **Mobile data & Wi-Fi**).

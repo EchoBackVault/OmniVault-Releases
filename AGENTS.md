@@ -28,14 +28,14 @@ Four components share this public repository. A release may ship one component o
 
 | Component | Tag Pattern | Expected Assets | Release Flags |
 | :--- | :--- | :--- | :--- |
-| **Signer** *(beta, regular release)* | `signer-vX.Y.Z` | `omnivault-signer-preview-X.Y.Z.apk` (file name keeps `preview` for update continuity), `SHA256SUMS`, `release-manifest.json` | `--latest=false` (no `--prerelease`) |
+| **Signer** *(beta of the production app, regular release)* | `signer-vX.Y.Z` | `omnivault-signer-X.Y.Z-beta.apk` (package `org.omnivault.signer`), `SHA256SUMS`, `release-manifest.json` | `--latest=false` (no `--prerelease`) |
 | **Companion** *(preview)* | `companion-vX.Y.Z` | `omnivault-companion-preview-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | `--prerelease`, `--latest=false` |
 | **Desktop** | `desktop-vX.Y.Z` | `omnivault-desktop-X.Y.Z-*` (`.msi`, `.dmg`, `.AppImage`/`.deb`), `SHA256SUMS` | `--latest=false` |
 | **MCP Safe Browser** | `mcp-safe-browser-vX.Y.Z` | `omnivault-mcp-safe-browser-X.Y.Z-*` (`.tar.gz`, `.tar.xz`, `.zip`), `SHA256SUMS` | `--latest=false` |
 
 ### Rules for Every Release & Doc Update
 - **Never overwrite repo-wide "Latest":** Always pass `--latest=false` (and `--prerelease` for preview builds) so one component does not hijack `/releases/latest` for other components.
-- **Keep Obtainium guidance accurate:** Remind Android preview users to set the APK regex filter (`^omnivault-signer-preview-.*\.apk$`), enable **Include pre-releases**, enable **Fallback to older releases**, and re-verify in **AppVerifier** after every install/update.
+- **Keep Obtainium guidance accurate:** Remind Android users to set the APK regex filter (`^omnivault-signer-[0-9].*\.apk$`), enable **Include pre-releases**, enable **Fallback to older releases**, and re-verify in **AppVerifier** after every install/update.
 - **Release notes hygiene:** Never paste internal build-repo paths, private commit links, or false attestation claims (e.g., do not instruct `gh attestation verify` on locally built releases that have no CI provenance attestation).
 - **Never reuse a published tag:** Always increment to the next patch version (`X.Y.(Z+1)`).
 

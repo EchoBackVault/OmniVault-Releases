@@ -80,14 +80,18 @@ jobs:
             signer|companion)
               apk_preview="omnivault-${COMPONENT}-preview-${VERSION}.apk"
               apk_prod="omnivault-${COMPONENT}-${VERSION}.apk"
-              if [[ -f "$apk_preview" ]]; then
+              apk_beta="omnivault-${COMPONENT}-${VERSION}-beta.apk"
+              if [[ -f "$apk_beta" ]]; then
+                apk="$apk_beta"
+                channel="beta"
+              elif [[ -f "$apk_preview" ]]; then
                 apk="$apk_preview"
                 channel="preview"
               elif [[ -f "$apk_prod" ]]; then
                 apk="$apk_prod"
                 channel="production"
               else
-                echo "::error::Expected $apk_preview or $apk_prod in $TAG"
+                echo "::error::Expected $apk_beta, $apk_prod or $apk_preview in $TAG"
                 exit 1
               fi
 

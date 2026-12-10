@@ -15,6 +15,7 @@
 | **Recovery seed entry** | Uses Android's system keyboard (risk of cloud sync / learning dictionary) | **Custom in-app word keyboard**—no third-party keyboard ever sees your 24 words |
 | **Backups** | Unencrypted exports or proprietary cloud sync | **24-word recovery seed + encrypted multi-frame QR backup** (restore never overwrites existing accounts) |
 | **Clock & phishing defense** | Accepts arbitrary `otpauth://` links and system clock drift silently | **Hardened QR parser** rejects deceptive links; **Pulse-Tap** & rollback guard stop future-code harvesting |
+| **Hash & code strength** | Almost all major platforms and financial services still use legacy **SHA-1** | Supports **SHA-256 and SHA-512** (in addition to SHA-1) with **up to 8-digit codes**, plus **post-quantum algorithms** for app-specific transaction approval codes |
 
 ---
 

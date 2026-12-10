@@ -53,6 +53,11 @@ Because multiple OmniVault components (`desktop-v*`, `mcp-safe-browser-v*`, etc.
 1. First check **Settings → Apps → Special app access → All files access** and confirm no untrusted app has broad storage access.
 2. Open the downloaded `.apk`, grant **Install unknown apps** only for that browser/file manager, install, and immediately switch **Install unknown apps** back **off**.
 
+### Production Distribution: Accrescent & Google Play Store
+Production releases of **OmniVault Signer** will also be available via:
+- **Accrescent:** A security-focused Android app store designed specifically for high-security app installations—enforcing strict cryptographic signing verification, isolated app updates, and minimal metadata exposure.
+- **Google Play Store:** Standard managed updates for everyday Android devices.
+
 ---
 
 ## 3. Mandatory Post-Install Verification (Before Creating a Seed)

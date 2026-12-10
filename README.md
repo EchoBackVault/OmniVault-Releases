@@ -16,12 +16,12 @@ Most AI browser agents and consumer security tools ask you to hand your real log
 
 | Capability | Typical Cloud / Local AI Agents | **OmniVault** |
 | :--- | :--- | :--- |
-| **Where risky web code runs** | Inside your local browser or shared vendor containers | **Disposable isolated sandboxes**—zero banking cookies or downloads saved to your personal device |
+| **Where risky web code runs** | Inside your local browser or shared vendor containers | **Random disposable cloud sandboxes**—zero banking cookies or downloads saved locally, and the best way to **block Meta, Facebook, Google, and ad networks** from tracking you via pixel tracking or advertiser IDs |
 | **Prompt-injection defense** | AI heuristics or prompt rules | **Deterministic policy enforcement outside the model**—domain allowlists and action gating |
 | **Confidentiality of numbers & files** | Raw bank statements and screenshots sent to the AI | **Derived Views & Zero-Knowledge Vault**—sensitive calculations run outside the AI; raw records stay encrypted |
 | **Post-quantum protection** | Classical cryptography only | **Hybrid Post-Quantum Cryptography** (NIST-standardized `ML-KEM`, `ML-DSA`, `SLH-DSA` paired with classical algorithms) against *Harvest Now, Decrypt Later* |
 | **Out-of-band approvals & kill switch** | In-browser popups or chat confirmations | **Dedicated mobile approvals** + **sub-5-second Biometric Hard Power Off** that wipes active cloud sessions |
-| **TOTP / 2FA security** | Network-connected apps with cloud sync & clipboard leaks | **Zero-`INTERNET` Offline Signer**—hardware-backed biometric lock, single-code reveal, no clipboard, no network permissions |
+| **TOTP / 2FA security** | Network-connected apps with cloud sync, clipboard leaks & legacy SHA-1 | **Zero-`INTERNET` Offline Signer**—hardware-backed biometric lock, **SHA-256 & SHA-512** (plus legacy SHA-1) up to **8-digit codes**, and **post-quantum** app-specific transaction approval codes |
 
 ---
 
@@ -45,6 +45,7 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 - **No single repo-wide "Latest" release:** Because multiple components share this repository, `/releases/latest` only points to whichever non-prerelease component happened to publish most recently. Always pick the release matching the component tag prefix you want (e.g., `signer-v*`, `desktop-v*`, `mcp-safe-browser-v*`).
 - **Signer releases:** Signer releases are regular (non-pre-release) GitHub releases, but are never marked repo-wide "Latest". The Companion remains a **Pre-release** preview.
   - `OmniVault Signer` uses package ID `org.omnivault.signer` and its own production signing key.
+  - **Production distribution:** Production releases of OmniVault Signer will also be available via **Accrescent** (an Android app store built specifically for high-security app installations) and **Google Play Store**.
 - **Obtainium setup (Android Signer / Companion):** Because Desktop or CLI releases in this repository can sit above the newest mobile APK release:
   1. Add repository URL: `https://github.com/EchoBackVault/OmniVault-Releases`
   2. Enable **Include pre-releases** (needed for Companion preview builds; harmless for Signer).

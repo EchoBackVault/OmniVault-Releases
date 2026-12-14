@@ -11,8 +11,9 @@ OmniVault is built on a single foundational principle: **do not trust the AI mod
 - **Strict domain & network controls:** Automated browsing enforces deny-by-default outbound access rules and blocks access to private/local networks.
 - **Derived Views protect sensitive numbers:** When reconciling financial statements or structured records, deterministic calculations run outside the AI model—keeping raw financial figures out of AI prompts.
 
-### 2. Hardware-Attested Compute & Zero Local Footprint
-- Interactive sessions run in disposable, hardware-isolated sandboxes (Confidential Cloud VMs or local isolated VMs).
+### 2. Hardware-Attested Compute, Zero-OAuth-Token & Zero Local Footprint
+- Interactive sessions run in disposable, hardware-isolated sandboxes (Confidential Cloud VMs or local isolated VMs)—acting as **"Your Own Cloud Laptop"** rather than a centralized agent hub holding persistent OAuth tokens across third-party connectors.
+- **Pre-Task Website Health, Integrity & Latency Gate:** Before an automated task or sensitive session starts, OmniVault checks the target site's availability, TLS/transport integrity, and response latency to catch broken, degraded, or suspicious endpoints before credentials or actions are attempted.
 - **Zero persistent local traces:** Your desktop thin client displays remote sessions and structured views—never storing raw untrusted web content, banking cookies, or risky PDF downloads in `~/Downloads`.
 - **Ephemeral by default:** Session cookies, caches, and temporary state are destroyed when a task stops.
 

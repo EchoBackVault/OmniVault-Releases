@@ -36,7 +36,7 @@ Android releases include `release-manifest.json` containing the parsed package I
 
 ### Check with `apksigner` (Desktop)
 ```bash
-apksigner verify --verbose --print-certs omnivault-signer-X.Y.Z-beta.apk
+apksigner verify --verbose --print-certs omnivault-signer-X.Y.Z.apk
 ```
 Verify that:
 - **APK Signature Scheme v3** is **true** and **v1 scheme** is **false** (legacy v1 JAR signatures are never used, preventing ZIP-append tampering).

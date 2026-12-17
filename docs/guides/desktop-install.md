@@ -6,11 +6,13 @@ The **OmniVault Desktop** client (`desktop-vX.Y.Z`) is a lightweight, low-privil
 
 ## 1. Download & Verify
 
+> **Current Beta (`desktop-v0.1.0`):** Initial **Ubuntu / Linux x64 (24.04+)** beta featuring **Home Guard** (unprivileged local security checkup). Cloud browsing workspaces, Windows, and macOS installers will follow in upcoming releases.
+
 1. Open the [Releases page](https://github.com/EchoBackVault/OmniVault-Releases/releases) and find the latest `desktop-vX.Y.Z` release.
 2. Download the installer for your platform alongside `SHA256SUMS`:
-   - **Windows (x64):** `omnivault-desktop-X.Y.Z-windows-x64.msi`
-   - **macOS:** `omnivault-desktop-X.Y.Z-macos-*.dmg`
-   - **Linux:** `omnivault-desktop-X.Y.Z-linux-*.AppImage` or `.deb`
+   - **Linux (Ubuntu 24.04+ x64):** `omnivault-desktop-X.Y.Z-linux-amd64.deb` *(AppImage coming later)*
+   - **Windows (x64):** `omnivault-desktop-X.Y.Z-windows-x64.msi` *(upcoming)*
+   - **macOS:** `omnivault-desktop-X.Y.Z-macos-*.dmg` *(upcoming)*
 3. Verify the checksum before opening the installer:
    - **Linux / macOS:**
      ```bash
@@ -18,14 +20,19 @@ The **OmniVault Desktop** client (`desktop-vX.Y.Z`) is a lightweight, low-privil
      # On macOS if sha256sum is not installed:
      shasum -a 256 -c SHA256SUMS
      ```
+   - **Install on Ubuntu / Debian:**
+     ```bash
+     sudo apt install ./omnivault-desktop-X.Y.Z-linux-amd64.deb
+     ```
+     The package installs binaries owned by `root:root` with zero install-time scripts running as root.
    - **Windows (PowerShell):**
      ```powershell
      Get-FileHash .\omnivault-desktop-X.Y.Z-windows-x64.msi -Algorithm SHA256
      # Compare the output hash with the matching line in SHA256SUMS
      ```
-4. *(Optional, when build provenance is published)* Verify GitHub build provenance:
+4. *(Optional, when CI build provenance is published)* Verify GitHub build provenance:
    ```bash
-   gh attestation verify omnivault-desktop-X.Y.Z-windows-x64.msi -R EchoBackVault/OmniVault-Releases
+   gh attestation verify omnivault-desktop-X.Y.Z-linux-amd64.deb -R EchoBackVault/OmniVault-Releases
    ```
 
 *(See [Verification & Release Keys](./verification-and-keys.md) for full details.)*

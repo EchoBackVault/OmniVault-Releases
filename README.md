@@ -39,7 +39,7 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 | :--- | :--- | :--- | :--- | :--- |
 | **OmniVault Signer** *(Android)* | Zero-`INTERNET` offline 2FA authenticator (RFC 6238), external OCRA signer (RFC 6287) & hardware-backed Tx Signer | `signer-vX.Y.Z` | `omnivault-signer-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | [Install & Verify](./docs/guides/signer-install-verify.md) · [User Guide](./docs/guides/signer-user-guide.md) |
 | **OmniVault Companion** *(Preview)* | Online mobile push-approval & Hard Power Off app | `companion-vX.Y.Z` | `omnivault-companion-preview-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | [Companion Guide](./docs/guides/companion-guide.md) |
-| **OmniVault Desktop** | Thin desktop client (no local browser engine) | `desktop-vX.Y.Z` | `omnivault-desktop-X.Y.Z-windows-x64.msi`, `.dmg`, `.AppImage`/`.deb`, `SHA256SUMS` | [Desktop Install](./docs/guides/desktop-install.md) |
+| **OmniVault Desktop** *(Beta)* | Thin desktop client with **Home Guard** local security checkup (no local browser engine) | `desktop-vX.Y.Z` | `omnivault-desktop-X.Y.Z-linux-amd64.deb` *(Win/macOS upcoming)*, `SHA256SUMS`, `release-manifest.json` | [Desktop Install](./docs/guides/desktop-install.md) |
 | **MCP Safe Browser** | Prompt-injection-resistant MCP browser CLI for coding agents | `mcp-safe-browser-vX.Y.Z` | CLI tarballs / zips, `SHA256SUMS` | [Developers & MCP](./docs/use-cases/developers-mcp.md) |
 
 👉 **Browse all downloads on the [Releases page](https://github.com/EchoBackVault/OmniVault-Releases/releases).**

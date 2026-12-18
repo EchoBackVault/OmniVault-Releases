@@ -6,7 +6,7 @@ The **OmniVault Desktop** client (`desktop-vX.Y.Z`) is a lightweight, low-privil
 
 ## 1. Download & Verify
 
-> **Current Beta (`desktop-v0.1.1`):** Initial **Ubuntu / Linux x64 (24.04+)** beta featuring **Home Guard** (unprivileged local security checkup). Cloud browsing workspaces, Windows, and macOS installers will follow in upcoming releases.
+> **Current Beta (`desktop-v0.1.2`):** Initial **Ubuntu / Linux x64 (24.04+)** beta featuring **Home Guard** (unprivileged local security checkup). Cloud browsing workspaces, Windows, and macOS installers will follow in upcoming releases.
 
 1. Open the [Releases page](https://github.com/EchoBackVault/OmniVault-Releases/releases) and find the latest `desktop-vX.Y.Z` release.
 2. Download the installer for your platform alongside `SHA256SUMS`:

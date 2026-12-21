@@ -5,6 +5,8 @@
 > **Requirements:** Android 10+ (phones, foldables, and tablets), 64-bit ARM (`arm64-v8a`) or `x86_64`, and a strong biometric lock (fingerprint or Class 3 face unlock) enrolled in Android Settings.
 >
 > **Release Note:** **OmniVault Signer** (`org.omnivault.signer`) ships regular production releases (`omnivault-signer-X.Y.Z.apk`), though you should still expect frequent bug fixes and updates as new capabilities roll out. Existing `0.3.x-beta` installs (`org.omnivault.signer`) upgrade cleanly in place and keep your vault intact. If you used the retired early preview (`org.omnivault.signer.preview`), move your accounts with your 24-word recovery seed and encrypted backup QR, then uninstall the preview only after verifying your restore.
+>
+> **Mobile Security Tip:** For maximum privacy and protection against malicious no-click exploits, we recommend running **GrapheneOS** on supported **Google Pixel** or **Motorola Signature 27** devices. See the [Hardened OS Guide](./hardened-os-guide.md).
 
 ---
 

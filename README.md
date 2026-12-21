@@ -6,15 +6,15 @@
 
 <p align="center">
   <a href="https://github.com/EchoBackVault/OmniVault-Releases/actions/workflows/repo-hygiene.yml"><img src="https://github.com/EchoBackVault/OmniVault-Releases/actions/workflows/repo-hygiene.yml/badge.svg" alt="Repo Hygiene"></a>
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/signer-v0.4.1"><img src="https://img.shields.io/badge/Android%20Signer-v0.4.1-3DDC84?logo=android&logoColor=white" alt="Android Signer v0.4.1"></a>
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/desktop-v0.1.2"><img src="https://img.shields.io/badge/Desktop%20Beta-v0.1.2%20Linux-555555?logo=linux&logoColor=white" alt="Desktop Beta v0.1.2"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/signer-v0.4.2"><img src="https://img.shields.io/badge/Android%20Signer-v0.4.2-3DDC84?logo=android&logoColor=white" alt="Android Signer v0.4.2"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/desktop-v0.1.3"><img src="https://img.shields.io/badge/Desktop%20Beta-v0.1.3%20Linux-555555?logo=linux&logoColor=white" alt="Desktop Beta v0.1.3"></a>
   <img src="https://img.shields.io/badge/Signer-Zero--INTERNET-0A7EA4" alt="Zero-INTERNET Signer">
   <img src="https://img.shields.io/badge/Crypto-Hybrid%20Post--Quantum-6E40C9" alt="Hybrid Post-Quantum">
 </p>
 
 <p align="center">
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/signer-v0.4.1/omnivault-signer-0.4.1.apk"><img src="https://img.shields.io/badge/Download-Signer%20APK%20(Android)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download OmniVault Signer APK"></a>
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/desktop-v0.1.2/omnivault-desktop-0.1.2-linux-amd64.deb"><img src="https://img.shields.io/badge/Download-Desktop%20Beta%20(.deb)-0A7EA4?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download OmniVault Desktop Beta"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/signer-v0.4.2/omnivault-signer-0.4.2.apk"><img src="https://img.shields.io/badge/Download-Signer%20APK%20(Android)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download OmniVault Signer APK"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/desktop-v0.1.3/omnivault-desktop-0.1.3-linux-amd64.deb"><img src="https://img.shields.io/badge/Download-Desktop%20Beta%20(.deb)-0A7EA4?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download OmniVault Desktop Beta"></a>
 </p>
 
 OmniVault runs untrusted web sessions and autonomous tasks inside isolated, hardware-attested cloud or local sandboxes with security enforcement written outside the AI model. Banking cookies, sensitive PDFs, and risky links never touch your laptop's disk—while every payment, external send, or confidential document release requires a hardware-verified tap on your phone.
@@ -105,4 +105,5 @@ See [Verification & Release Keys](./docs/guides/verification-and-keys.md) for st
 - [Signer User Guide (Offline TOTP, Recovery, Backup QR, Pulse-Tap)](./docs/guides/signer-user-guide.md)
 - [Companion Guide (WYSIWYS Approvals & Hard Power Off)](./docs/guides/companion-guide.md)
 - [Verification, Checksums & Post-Quantum Keys](./docs/guides/verification-and-keys.md)
+- [Hardened OS Recommendations (Immutable Linux, Distrobox & GrapheneOS)](./docs/guides/hardened-os-guide.md) — Defense against malicious no-click exploits for gaming, rootless containers, fast AI computer-use agents (**Meta Muse**, **Claude Duet**, **OpenAI Dot**, **OpenAI Skydive**), and **Google Pixel** / **Motorola Signature 27** phones
 - [Security Architecture & Responsible Disclosure](./SECURITY.md)

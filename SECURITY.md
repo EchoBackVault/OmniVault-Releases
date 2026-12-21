@@ -31,6 +31,13 @@ To defend against **Harvest Now, Decrypt Later** adversaries, OmniVault uses a *
 - Every payment, outbound message, or confidential data release displays a clear **WYSIWYS (What You See Is What You Sign)** summary on your phone screen before execution.
 - **Biometric Hard Power Off** terminates active cloud instances in seconds and returns a verifiable shutdown confirmation.
 
+### 6. OS-Level Hardening Against Zero-Click Exploits
+For defense-in-depth beyond app isolation, we recommend:
+- **Desktop:** Immutable Linux distributions (**Fedora Sway Atomic**, **Bazzite 64-bit**, **SteamOS**) with rootless containers—plus **Distrobox (`ubuntu:latest`)** when wider app support is needed.
+- **Mobile:** **GrapheneOS** on supported **Google Pixel** and **Motorola Signature 27** devices for hardened exploit mitigations and strict permission isolation.
+
+See [Hardened OS Recommendations](./docs/guides/hardened-os-guide.md) for details.
+
 ---
 
 ## Verifying Releases Before Installing

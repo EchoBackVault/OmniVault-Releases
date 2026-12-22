@@ -6,14 +6,14 @@
 
 <p align="center">
   <a href="https://github.com/EchoBackVault/OmniVault-Releases/actions/workflows/repo-hygiene.yml"><img src="https://github.com/EchoBackVault/OmniVault-Releases/actions/workflows/repo-hygiene.yml/badge.svg" alt="Repo Hygiene"></a>
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/signer-v0.4.2"><img src="https://img.shields.io/badge/Android%20Signer-v0.4.2-3DDC84?logo=android&logoColor=white" alt="Android Signer v0.4.2"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/signer-v0.4.3"><img src="https://img.shields.io/badge/Android%20Signer-v0.4.3-3DDC84?logo=android&logoColor=white" alt="Android Signer v0.4.3"></a>
   <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/desktop-v0.1.3"><img src="https://img.shields.io/badge/Desktop%20Beta-v0.1.3%20Linux-555555?logo=linux&logoColor=white" alt="Desktop Beta v0.1.3"></a>
   <img src="https://img.shields.io/badge/Signer-Zero--INTERNET-0A7EA4" alt="Zero-INTERNET Signer">
   <img src="https://img.shields.io/badge/Crypto-Hybrid%20Post--Quantum-6E40C9" alt="Hybrid Post-Quantum">
 </p>
 
 <p align="center">
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/signer-v0.4.2/omnivault-signer-0.4.2.apk"><img src="https://img.shields.io/badge/Download-Signer%20APK%20(Android)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download OmniVault Signer APK"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/signer-v0.4.3/omnivault-signer-0.4.3.apk"><img src="https://img.shields.io/badge/Download-Signer%20APK%20(Android)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download OmniVault Signer APK"></a>
   <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/desktop-v0.1.3/omnivault-desktop-0.1.3-linux-amd64.deb"><img src="https://img.shields.io/badge/Download-Desktop%20Beta%20(.deb)-0A7EA4?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download OmniVault Desktop Beta"></a>
 </p>
 

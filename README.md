@@ -6,16 +6,16 @@
 
 <p align="center">
   <a href="https://github.com/EchoBackVault/OmniVault-Releases/actions/workflows/repo-hygiene.yml"><img src="https://github.com/EchoBackVault/OmniVault-Releases/actions/workflows/repo-hygiene.yml/badge.svg" alt="Repo Hygiene"></a>
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/signer-v0.4.3"><img src="https://img.shields.io/badge/Android%20Signer-v0.4.3-3DDC84?logo=android&logoColor=white" alt="Android Signer v0.4.3"></a>
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/desktop-v0.1.4"><img src="https://img.shields.io/badge/Desktop-v0.1.4%20Linux-0A7EA4?logo=linux&logoColor=white" alt="Desktop v0.1.4"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/signer-v0.4.4"><img src="https://img.shields.io/badge/Android%20Signer-v0.4.4-3DDC84?logo=android&logoColor=white" alt="Android Signer v0.4.4"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/desktop-v0.1.6"><img src="https://img.shields.io/badge/Desktop-v0.1.6%20Linux-0A7EA4?logo=linux&logoColor=white" alt="Desktop v0.1.6"></a>
   <img src="https://img.shields.io/badge/Signer-Zero--INTERNET-0A7EA4" alt="Zero-INTERNET Signer">
   <img src="https://img.shields.io/badge/Crypto-Hybrid%20Post--Quantum-6E40C9" alt="Hybrid Post-Quantum">
 </p>
 
 <p align="center">
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/signer-v0.4.3/omnivault-signer-0.4.3.apk"><img src="https://img.shields.io/badge/Download-Signer%20APK%20(Android)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download OmniVault Signer APK"></a>
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/desktop-v0.1.4/omnivault-desktop-0.1.4-linux-amd64.deb"><img src="https://img.shields.io/badge/Download-Desktop%20(.deb%20Ubuntu)-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download OmniVault Desktop .deb"></a>
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/desktop-v0.1.4/omnivault-desktop-0.1.4-1.x86_64.rpm"><img src="https://img.shields.io/badge/Download-Desktop%20(.rpm%20Fedora)-51A2DA?style=for-the-badge&logo=fedora&logoColor=white" alt="Download OmniVault Desktop .rpm"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/signer-v0.4.4/omnivault-signer-0.4.4.apk"><img src="https://img.shields.io/badge/Download-Signer%20APK%20(Android)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download OmniVault Signer APK"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/desktop-v0.1.6/omnivault-desktop-0.1.6-linux-amd64.deb"><img src="https://img.shields.io/badge/Download-Desktop%20(.deb%20Ubuntu)-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download OmniVault Desktop .deb"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/desktop-v0.1.6/omnivault-desktop-0.1.6-1.x86_64.rpm"><img src="https://img.shields.io/badge/Download-Desktop%20(.rpm%20Fedora)-51A2DA?style=for-the-badge&logo=fedora&logoColor=white" alt="Download OmniVault Desktop .rpm"></a>
 </p>
 
 OmniVault runs untrusted web sessions and autonomous tasks inside isolated, hardware-attested cloud or local sandboxes with security enforcement written outside the AI model. Banking cookies, sensitive PDFs, and risky links never touch your laptop's disk—while every payment, external send, or confidential document release requires a hardware-verified tap on your phone.

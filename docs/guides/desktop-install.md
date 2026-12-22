@@ -6,13 +6,13 @@ The **OmniVault Desktop** client (`desktop-vX.Y.Z`) is a lightweight, low-privil
 
 ## 1. Download & Verify
 
-> **Current Release (`desktop-v0.1.4`):** **Linux x64** release for **Ubuntu 24.04+** (`.deb`) and **Fedora 44+** (signed `.rpm`, supporting both `dnf` and immutable `rpm-ostree` desktops such as Fedora Silverblue / Sway Atomic) featuring **Home Guard** (unprivileged local security checkup). Cloud browsing workspaces, Windows, and macOS installers will follow in upcoming releases.
+> **Current Release (`desktop-v0.1.5`):** **Linux x64** release for **Ubuntu 24.04+** (`.deb`) and **Fedora 44+** (signed `.rpm`, supporting both `dnf` and immutable `rpm-ostree` desktops such as Fedora Silverblue / Sway Atomic) featuring **Home Guard** (unprivileged local security checkup). Cloud browsing workspaces, Windows, and macOS installers will follow in upcoming releases.
 >
 > **Security Tip (Zero-Click Defense):** For stronger protection against malicious no-click exploits, gaming, rootless containers, and fast computer-use automation (**Meta Muse**, **Claude Duet**, **OpenAI Dot**, **OpenAI Skydive**), consider an immutable OS (**Fedora Sway Atomic**, **Bazzite 64-bit**, or **SteamOS**). You can run a **Distrobox** container with **latest Ubuntu** for wider app support—see the [Hardened OS Guide](./hardened-os-guide.md).
 
 1. Open the [Releases page](https://github.com/EchoBackVault/OmniVault-Releases/releases) and find the latest `desktop-vX.Y.Z` release.
 2. Download the package for your platform along with the verification files:
-   - **Linux (Ubuntu 24.04+ x64):** `omnivault-desktop-X.Y.Z-linux-amd64.deb`
+   - **Linux (Ubuntu 24.04+ x64):** `omnivault-desktop_X.Y.Z_amd64.deb`
    - **Linux (Fedora 44+ x86_64, including Silverblue / Sway Atomic):** `omnivault-desktop-X.Y.Z-1.x86_64.rpm` *(OpenPGP-signed)*
    - **Verification & installer files:** `install.sh`, `omnivault-rpm-signing-key.asc`, `SHA256SUMS`, `SHA256SUMS.asc`
    - **Windows (x64):** `omnivault-desktop-X.Y.Z-windows-x64.msi` *(upcoming)*
@@ -36,7 +36,7 @@ The **OmniVault Desktop** client (`desktop-vX.Y.Z`) is a lightweight, low-privil
      ```
    - **Manual — Ubuntu / Debian (`.deb`):**
      ```bash
-     sudo apt install ./omnivault-desktop-X.Y.Z-linux-amd64.deb
+     sudo apt install ./omnivault-desktop_X.Y.Z_amd64.deb
      omnivault                # Launch OmniVault Desktop (or open from your applications menu)
      omnivault --uninstall    # Cleanly close, remove user data, and uninstall via apt
      ```

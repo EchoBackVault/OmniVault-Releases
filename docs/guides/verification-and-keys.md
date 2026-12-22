@@ -49,7 +49,34 @@ Verify that:
 
 ---
 
-## 3. Multi-Family Post-Quantum Release Verification (Production Roadmap)
+## 3. Linux Desktop Verification (`.rpm` & `.deb`)
+
+OmniVault Desktop releases ship both an Ubuntu/Debian `.deb` and a Fedora `.rpm` carrying identical `root:root` binaries with zero install-time root scripts. Releases are signed with the **OmniVault Desktop OpenPGP (Ed25519) key**:
+- **Key ID:** `3E3940DC8AB21E3E`
+- **Fingerprint:** `91CD1837AD2E9C8808CCE6DD3E3940DC8AB21E3E`
+- **Expires:** `2028-12-21`
+- **Public key asset:** `omnivault-rpm-signing-key.asc` (attached to each `desktop-v*` release)
+
+### Verify `SHA256SUMS.asc` (Covers `.deb`, `.rpm`, `install.sh` & Manifest)
+```bash
+gpg --import omnivault-rpm-signing-key.asc
+gpg --fingerprint 3E3940DC8AB21E3E
+gpg --verify SHA256SUMS.asc SHA256SUMS
+sha256sum -c SHA256SUMS --ignore-missing
+```
+
+### Verify Fedora `.rpm` Embedded Signature
+```bash
+sudo rpm --import omnivault-rpm-signing-key.asc
+rpm -K omnivault-desktop-X.Y.Z-1.x86_64.rpm
+```
+Confirm the output reports `Header OpenPGP V4 EdDSA/SHA512 signature ... OK`, `Header SHA256 digest: OK`, and `Payload SHA256 digest: OK`.
+
+*(Standalone `.deb` files do not carry an embedded signature because `apt` verifies at the repository level; Ubuntu/Debian users verify the `.deb` via `gpg --verify SHA256SUMS.asc SHA256SUMS` and `sha256sum -c SHA256SUMS`.)*
+
+---
+
+## 4. Multi-Family Post-Quantum Release Verification (Production Roadmap)
 
 Classical signatures alone remain vulnerable to future quantum computers. For OmniVault's production release channel, release manifests and offline update checks are designed to require **all three** independent signature families simultaneously (**AND** verification—never "any one"):
 
@@ -59,4 +86,4 @@ Classical signatures alone remain vulnerable to future quantum computers. For Om
 | **Lattice Post-Quantum** | `ML-DSA` *(NIST FIPS 204)* | Post-quantum lattice authentication |
 | **Hash-Based Post-Quantum** | `SLH-DSA` *(NIST FIPS 205)* | Stateless hash-based root & release anchor (survives even a future break of both curves and lattices) |
 
-> **Current Status:** Current releases (`omnivault-signer-*`, etc.) use classical APK v3 signing and `SHA256SUMS` (`release-manifest.json` reports the channel). Production releases will enforce full multi-family post-quantum verification against pinned out-of-band public keys.
+> **Current Status:** Current releases (`omnivault-signer-*`, `omnivault-desktop-*`, etc.) use classical APK v3 / OpenPGP Ed25519 signing and `SHA256SUMS` (`release-manifest.json` reports the channel). Production releases will enforce full multi-family post-quantum verification against pinned out-of-band public keys.

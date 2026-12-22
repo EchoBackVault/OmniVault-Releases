@@ -7,14 +7,15 @@
 <p align="center">
   <a href="https://github.com/EchoBackVault/OmniVault-Releases/actions/workflows/repo-hygiene.yml"><img src="https://github.com/EchoBackVault/OmniVault-Releases/actions/workflows/repo-hygiene.yml/badge.svg" alt="Repo Hygiene"></a>
   <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/signer-v0.4.3"><img src="https://img.shields.io/badge/Android%20Signer-v0.4.3-3DDC84?logo=android&logoColor=white" alt="Android Signer v0.4.3"></a>
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/desktop-v0.1.3"><img src="https://img.shields.io/badge/Desktop%20Beta-v0.1.3%20Linux-555555?logo=linux&logoColor=white" alt="Desktop Beta v0.1.3"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/tag/desktop-v0.1.4"><img src="https://img.shields.io/badge/Desktop-v0.1.4%20Linux-0A7EA4?logo=linux&logoColor=white" alt="Desktop v0.1.4"></a>
   <img src="https://img.shields.io/badge/Signer-Zero--INTERNET-0A7EA4" alt="Zero-INTERNET Signer">
   <img src="https://img.shields.io/badge/Crypto-Hybrid%20Post--Quantum-6E40C9" alt="Hybrid Post-Quantum">
 </p>
 
 <p align="center">
   <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/signer-v0.4.3/omnivault-signer-0.4.3.apk"><img src="https://img.shields.io/badge/Download-Signer%20APK%20(Android)-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Download OmniVault Signer APK"></a>
-  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/desktop-v0.1.3/omnivault-desktop-0.1.3-linux-amd64.deb"><img src="https://img.shields.io/badge/Download-Desktop%20Beta%20(.deb)-0A7EA4?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download OmniVault Desktop Beta"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/desktop-v0.1.4/omnivault-desktop-0.1.4-linux-amd64.deb"><img src="https://img.shields.io/badge/Download-Desktop%20(.deb%20Ubuntu)-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download OmniVault Desktop .deb"></a>
+  <a href="https://github.com/EchoBackVault/OmniVault-Releases/releases/download/desktop-v0.1.4/omnivault-desktop-0.1.4-1.x86_64.rpm"><img src="https://img.shields.io/badge/Download-Desktop%20(.rpm%20Fedora)-51A2DA?style=for-the-badge&logo=fedora&logoColor=white" alt="Download OmniVault Desktop .rpm"></a>
 </p>
 
 OmniVault runs untrusted web sessions and autonomous tasks inside isolated, hardware-attested cloud or local sandboxes with security enforcement written outside the AI model. Banking cookies, sensitive PDFs, and risky links never touch your laptop's disk—while every payment, external send, or confidential document release requires a hardware-verified tap on your phone.
@@ -54,7 +55,7 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 | :--- | :--- | :--- | :--- | :--- |
 | **OmniVault Signer** *(Android)* | Zero-`INTERNET` offline 2FA authenticator (RFC 6238), external OCRA signer (RFC 6287) & hardware-backed Tx Signer | `signer-vX.Y.Z` | `omnivault-signer-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | [Install & Verify](./docs/guides/signer-install-verify.md) · [User Guide](./docs/guides/signer-user-guide.md) |
 | **OmniVault Companion** *(Preview)* | Online mobile push-approval & Hard Power Off app | `companion-vX.Y.Z` | `omnivault-companion-preview-X.Y.Z.apk`, `SHA256SUMS`, `release-manifest.json` | [Companion Guide](./docs/guides/companion-guide.md) |
-| **OmniVault Desktop** *(Beta)* | Thin desktop client with **Home Guard** local security checkup (no local browser engine) | `desktop-vX.Y.Z` | `omnivault-desktop-X.Y.Z-linux-amd64.deb` *(Win/macOS upcoming)*, `SHA256SUMS`, `release-manifest.json` | [Desktop Install](./docs/guides/desktop-install.md) |
+| **OmniVault Desktop** | Thin desktop client with **Home Guard** local security checkup (no local browser engine) | `desktop-vX.Y.Z` | `omnivault-desktop-X.Y.Z-linux-amd64.deb`, `omnivault-desktop-X.Y.Z-1.x86_64.rpm`, `install.sh`, `omnivault-rpm-signing-key.asc`, `SHA256SUMS`, `SHA256SUMS.asc`, `release-manifest.json` | [Desktop Install](./docs/guides/desktop-install.md) |
 | **MCP Safe Browser** | Prompt-injection-resistant MCP browser CLI for coding agents | `mcp-safe-browser-vX.Y.Z` | CLI tarballs / zips, `SHA256SUMS` | [Developers & MCP](./docs/use-cases/developers-mcp.md) |
 
 👉 **Browse all downloads on the [Releases page](https://github.com/EchoBackVault/OmniVault-Releases/releases).**
@@ -62,7 +63,7 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 ### Important Notes for Updaters & Obtainium Users
 
 - **No single repo-wide "Latest" release:** Because multiple components share this repository, `/releases/latest` only points to whichever non-prerelease component happened to publish most recently. Always pick the release matching the component tag prefix you want (e.g., `signer-v*`, `desktop-v*`, `mcp-safe-browser-v*`).
-- **Signer releases:** Signer releases are regular (non-pre-release) GitHub releases, but are never marked repo-wide "Latest". The Companion remains a **Pre-release** preview.
+- **Signer & Desktop releases:** Signer and Desktop releases are regular (non-pre-release) GitHub releases, but are never marked repo-wide "Latest". The Companion remains a **Pre-release** preview.
   - `OmniVault Signer` uses package ID `org.omnivault.signer` and its own production signing key. Earlier `0.3.x-beta` installs (`org.omnivault.signer`) upgrade cleanly in place without losing your vault.
   - **App store distribution:** OmniVault Signer is also planned for **Accrescent** (an Android app store built specifically for high-security app installations) and **Google Play Store**.
 - **Obtainium setup (Android Signer / Companion):** Because Desktop or CLI releases in this repository can sit above the newest mobile APK release:
@@ -81,13 +82,14 @@ Each component uses a dedicated tag prefix and strict asset naming so automated 
 
 Every release includes `SHA256SUMS` (and GitHub Sigstore build-provenance attestations when built via CI workflows).
 
-> **Status:** `OmniVault Signer` (`org.omnivault.signer`) ships regular production releases with frequent bug fixes and updates. Mirror and cross-check the pinned certificate fingerprint below outside GitHub before creating any recovery seed.
+> **Status:** `OmniVault Signer` (`org.omnivault.signer`) and `OmniVault Desktop` (`org.omnivault.desktop`) ship regular production releases with frequent bug fixes and updates. Mirror and cross-check the pinned fingerprints below outside GitHub before creating any recovery seed or installing packages.
 
-| Channel | Package ID | Signing Certificate SHA-256 | Status |
+| Component | Identifier | Signing Key / Certificate Fingerprint | Status |
 | :--- | :--- | :--- | :--- |
-| **OmniVault Signer** | `org.omnivault.signer` | `69:50:47:34:EB:7C:14:C2:A2:F8:64:C8:64:10:CE:0F:5F:CF:B2:F2:4A:8A:6F:A0:C8:47:C6:3B:49:8C:E8:F8` | **Regular release** (`signer-v*`, expect frequent updates) |
+| **OmniVault Signer** | `org.omnivault.signer` | Cert SHA-256: `69:50:47:34:EB:7C:14:C2:A2:F8:64:C8:64:10:CE:0F:5F:CF:B2:F2:4A:8A:6F:A0:C8:47:C6:3B:49:8C:E8:F8` | **Regular release** (`signer-v*`) |
+| **OmniVault Desktop** *(RPM & `SHA256SUMS.asc`)* | `org.omnivault.desktop` (Key ID `3E3940DC8AB21E3E`) | OpenPGP (Ed25519): `91CD1837AD2E9C8808CCE6DD3E3940DC8AB21E3E` *(expires `2028-12-21`)* | **Regular release** (`desktop-v*`) |
 
-See [Verification & Release Keys](./docs/guides/verification-and-keys.md) for step-by-step verification commands (`sha256sum`, `gh attestation verify`, `apksigner`, `AppVerifier`, and upcoming post-quantum signatures).
+See [Verification & Release Keys](./docs/guides/verification-and-keys.md) for step-by-step verification commands (`sha256sum`, `gpg --verify`, `rpm -K`, `apksigner`, `AppVerifier`, and upcoming post-quantum signatures).
 
 ---
 

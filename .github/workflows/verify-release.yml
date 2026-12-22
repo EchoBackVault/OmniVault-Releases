@@ -121,9 +121,9 @@ jobs:
 
             desktop)
               shopt -s nullglob
-              installers=(omnivault-desktop-"${VERSION}"-*.msi omnivault-desktop-"${VERSION}"-*.dmg omnivault-desktop-"${VERSION}"-*.AppImage omnivault-desktop-"${VERSION}"-*.deb)
+              installers=(omnivault-desktop-"${VERSION}"-*.msi omnivault-desktop-"${VERSION}"-*.dmg omnivault-desktop-"${VERSION}"-*.AppImage omnivault-desktop-"${VERSION}"-*.deb omnivault-desktop-"${VERSION}"-*.rpm)
               if (( ${#installers[@]} == 0 )); then
-                echo "::error::Expected at least one omnivault-desktop-${VERSION}-*.{msi,dmg,AppImage,deb} asset in $TAG"
+                echo "::error::Expected at least one omnivault-desktop-${VERSION}-*.{msi,dmg,AppImage,deb,rpm} asset in $TAG"
                 exit 1
               fi
               ;;

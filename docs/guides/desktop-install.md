@@ -6,38 +6,56 @@ The **OmniVault Desktop** client (`desktop-vX.Y.Z`) is a lightweight, low-privil
 
 ## 1. Download & Verify
 
-> **Current Beta (`desktop-v0.1.3`):** Initial **Ubuntu / Linux x64 (24.04+)** beta featuring **Home Guard** (unprivileged local security checkup). Cloud browsing workspaces, Windows, and macOS installers will follow in upcoming releases.
+> **Current Release (`desktop-v0.1.4`):** **Linux x64** release for **Ubuntu 24.04+** (`.deb`) and **Fedora 44+** (signed `.rpm`, supporting both `dnf` and immutable `rpm-ostree` desktops such as Fedora Silverblue / Sway Atomic) featuring **Home Guard** (unprivileged local security checkup). Cloud browsing workspaces, Windows, and macOS installers will follow in upcoming releases.
 >
 > **Security Tip (Zero-Click Defense):** For stronger protection against malicious no-click exploits, gaming, rootless containers, and fast computer-use automation (**Meta Muse**, **Claude Duet**, **OpenAI Dot**, **OpenAI Skydive**), consider an immutable OS (**Fedora Sway Atomic**, **Bazzite 64-bit**, or **SteamOS**). You can run a **Distrobox** container with **latest Ubuntu** for wider app support—see the [Hardened OS Guide](./hardened-os-guide.md).
 
 1. Open the [Releases page](https://github.com/EchoBackVault/OmniVault-Releases/releases) and find the latest `desktop-vX.Y.Z` release.
-2. Download the installer for your platform alongside `SHA256SUMS`:
-   - **Linux (Ubuntu 24.04+ x64):** `omnivault-desktop-X.Y.Z-linux-amd64.deb` *(AppImage coming later)*
+2. Download the package for your platform along with the verification files:
+   - **Linux (Ubuntu 24.04+ x64):** `omnivault-desktop-X.Y.Z-linux-amd64.deb`
+   - **Linux (Fedora 44+ x86_64, including Silverblue / Sway Atomic):** `omnivault-desktop-X.Y.Z-1.x86_64.rpm` *(OpenPGP-signed)*
+   - **Verification & installer files:** `install.sh`, `omnivault-rpm-signing-key.asc`, `SHA256SUMS`, `SHA256SUMS.asc`
    - **Windows (x64):** `omnivault-desktop-X.Y.Z-windows-x64.msi` *(upcoming)*
    - **macOS:** `omnivault-desktop-X.Y.Z-macos-*.dmg` *(upcoming)*
-3. Verify the checksum before opening the installer:
-   - **Linux / macOS:**
+3. Verify the OpenPGP signature and checksums before installing:
+   ```bash
+   # Import the official OmniVault Desktop OpenPGP public key
+   gpg --import omnivault-rpm-signing-key.asc
+   # Confirm fingerprint matches: 91CD 1837 AD2E 9C88 08CC  E6DD 3E39 40DC 8AB2 1E3E
+   gpg --fingerprint 3E3940DC8AB21E3E
+
+   # Verify SHA256SUMS signature and file checksums (covers both .deb and .rpm)
+   gpg --verify SHA256SUMS.asc SHA256SUMS
+   sha256sum -c SHA256SUMS --ignore-missing
+   ```
+4. **Install, launch, and uninstall:**
+   - **Recommended (Ubuntu, Fedora `dnf`, or Fedora `rpm-ostree`):**
      ```bash
-     sha256sum -c SHA256SUMS --ignore-missing
-     # On macOS if sha256sum is not installed:
-     shasum -a 256 -c SHA256SUMS
+     chmod +x install.sh
+     ./install.sh             # Checks OS, verifies SHA256SUMS (+ RPM signature on Fedora), then installs
      ```
-   - **Install, Launch & Uninstall on Ubuntu / Debian:**
+   - **Manual — Ubuntu / Debian (`.deb`):**
      ```bash
      sudo apt install ./omnivault-desktop-X.Y.Z-linux-amd64.deb
      omnivault                # Launch OmniVault Desktop (or open from your applications menu)
      omnivault --uninstall    # Cleanly close, remove user data, and uninstall via apt
      ```
-     The package installs binaries owned by `root:root` with zero install-time scripts running as root.
+   - **Manual — Fedora (signed `.rpm`):**
+     ```bash
+     sudo rpm --import omnivault-rpm-signing-key.asc
+     rpm -K omnivault-desktop-X.Y.Z-1.x86_64.rpm   # Expect: digests signatures OK
+     sudo dnf install ./omnivault-desktop-X.Y.Z-1.x86_64.rpm
+     # On immutable Fedora (Silverblue / Sway Atomic):
+     # sudo rpm-ostree install ./omnivault-desktop-X.Y.Z-1.x86_64.rpm && systemctl reboot
+     omnivault                # Launch OmniVault Desktop (or open from your applications menu)
+     omnivault --uninstall    # Cleanly close, remove user data, and uninstall via dnf / rpm-ostree
+     ```
+   Both `.deb` and `.rpm` packages install the exact same `root:root` binaries with **zero install-time scripts running as root**.
    - **Windows (PowerShell):**
      ```powershell
      Get-FileHash .\omnivault-desktop-X.Y.Z-windows-x64.msi -Algorithm SHA256
      # Compare the output hash with the matching line in SHA256SUMS
      ```
-4. *(Optional, when CI build provenance is published)* Verify GitHub build provenance:
-   ```bash
-   gh attestation verify omnivault-desktop-X.Y.Z-linux-amd64.deb -R EchoBackVault/OmniVault-Releases
-   ```
 
 *(See [Verification & Release Keys](./verification-and-keys.md) for full details.)*
 

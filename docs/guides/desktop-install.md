@@ -6,7 +6,7 @@ The **OmniVault Desktop** client (`desktop-vX.Y.Z`) is a lightweight, low-privil
 
 ## 1. Download & Verify
 
-> **Current Release (`desktop-v0.1.6`):** **Linux x64** release for **Ubuntu 24.04+** (`.deb`) and **Fedora 44+** (signed `.rpm`, supporting both `dnf` and immutable `rpm-ostree` desktops such as Fedora Silverblue / Sway Atomic) featuring **Home Guard** (unprivileged local security checkup). Cloud browsing workspaces, Windows, and macOS installers will follow in upcoming releases.
+> **Current Release (`desktop-v0.1.7`):** **Linux x64** release for **Ubuntu 24.04+** (`.deb`) and **Fedora 44+** (signed `.rpm`, supporting both `dnf` and immutable `rpm-ostree` desktops such as Fedora Silverblue / Sway Atomic) featuring **Home Guard** (unprivileged local security checkup). Cloud browsing workspaces, Windows, and macOS installers will follow in upcoming releases.
 >
 > **Security Tip (Zero-Click Defense):** For stronger protection against malicious no-click exploits, gaming, rootless containers, and fast computer-use automation (**Meta Muse**, **Claude Duet**, **OpenAI Dot**, **OpenAI Skydive**), consider an immutable OS (**Fedora Sway Atomic**, **Bazzite 64-bit**, or **SteamOS**). You can run a **Distrobox** container with **latest Ubuntu** for wider app support—see the [Hardened OS Guide](./hardened-os-guide.md).
 
